@@ -1,0 +1,180 @@
+{"id":"GREETING-1-1","group":"GREETING-1-opening","split":"train","label":"GREETING","text":"你好，第一次用这个服务台","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-1-2","group":"GREETING-1-opening","split":"train","label":"GREETING","text":"您好，技术支持！","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-1-3","group":"GREETING-1-opening","split":"train","label":"GREETING","text":"哈喽，我想先打个招呼","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-1-4","group":"GREETING-1-opening","split":"train","label":"GREETING","text":"嗨，云服务助手","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-1-5","group":"GREETING-1-opening","split":"train","label":"GREETING","text":"Hello，见到你很高兴","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-2-1","group":"GREETING-2-thanks","split":"train","label":"GREETING","text":"谢谢你帮忙梳理","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-2-2","group":"GREETING-2-thanks","split":"train","label":"GREETING","text":"多谢耐心解答","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-2-3","group":"GREETING-2-thanks","split":"train","label":"GREETING","text":"太感谢了，问题解决了","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-2-4","group":"GREETING-2-thanks","split":"train","label":"GREETING","text":"辛苦了，解释得很清楚","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-2-5","group":"GREETING-2-thanks","split":"train","label":"GREETING","text":"谢谢客服同学","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-3-1","group":"GREETING-3-check-in","split":"train","label":"GREETING","text":"在吗，能听到我说话吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-3-2","group":"GREETING-3-check-in","split":"train","label":"GREETING","text":"服务台有人在线吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-3-3","group":"GREETING-3-check-in","split":"train","label":"GREETING","text":"在不在呀","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-3-4","group":"GREETING-3-check-in","split":"train","label":"GREETING","text":"有人能回应一下吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-3-5","group":"GREETING-3-check-in","split":"train","label":"GREETING","text":"客服现在在线么","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-4-1","group":"GREETING-4-capabilities","split":"train","label":"GREETING","text":"你可以帮我做哪些事","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-4-2","group":"GREETING-4-capabilities","split":"train","label":"GREETING","text":"介绍下你能提供什么服务","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-4-3","group":"GREETING-4-capabilities","split":"train","label":"GREETING","text":"你的职责范围有哪些","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-4-4","group":"GREETING-4-capabilities","split":"train","label":"GREETING","text":"客服助手有什么能力","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-4-5","group":"GREETING-4-capabilities","split":"train","label":"GREETING","text":"能简单说说你会什么吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-5-1","group":"GREETING-5-identity","split":"validation","label":"GREETING","text":"请问你是谁","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-5-2","group":"GREETING-5-identity","split":"validation","label":"GREETING","text":"你是虚拟助手还是真人客服","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-5-3","group":"GREETING-5-identity","split":"validation","label":"GREETING","text":"怎么称呼您","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-5-4","group":"GREETING-5-identity","split":"validation","label":"GREETING","text":"可以介绍一下你自己吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-5-5","group":"GREETING-5-identity","split":"validation","label":"GREETING","text":"我正在和谁聊天","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-6-1","group":"GREETING-6-farewell","split":"test","label":"GREETING","text":"再见，今天的咨询到这里","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-6-2","group":"GREETING-6-farewell","split":"test","label":"GREETING","text":"先聊到这吧，下次见","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-6-3","group":"GREETING-6-farewell","split":"test","label":"GREETING","text":"拜拜，祝你工作顺利","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-6-4","group":"GREETING-6-farewell","split":"test","label":"GREETING","text":"没别的了，谢谢再见","source":"authored-synthetic","human_reviewed":false}
+{"id":"GREETING-6-5","group":"GREETING-6-farewell","split":"test","label":"GREETING","text":"回头再聊，我先下线了","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-1-1","group":"PRODUCT_INFO-1-console","split":"train","label":"PRODUCT_INFO","text":"OCI 控制台登录入口在哪里","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-1-2","group":"PRODUCT_INFO-1-console","split":"train","label":"PRODUCT_INFO","text":"云账户名指的是租户名吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-1-3","group":"PRODUCT_INFO-1-console","split":"train","label":"PRODUCT_INFO","text":"切换区域后实例列表为什么空了","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-1-4","group":"PRODUCT_INFO-1-console","split":"train","label":"PRODUCT_INFO","text":"OCI 服务限额到哪里看","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-1-5","group":"PRODUCT_INFO-1-console","split":"train","label":"PRODUCT_INFO","text":"登录云控制台需要准备什么","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-2-1","group":"PRODUCT_INFO-2-network","split":"train","label":"PRODUCT_INFO","text":"Oracle Database 的 ORA-12154 是什么原因","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-2-2","group":"PRODUCT_INFO-2-network","split":"train","label":"PRODUCT_INFO","text":"报 ORA-12514 是不是服务没有注册","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-2-3","group":"PRODUCT_INFO-2-network","split":"train","label":"PRODUCT_INFO","text":"ORA-12541 要先检查哪些地方","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-2-4","group":"PRODUCT_INFO-2-network","split":"train","label":"PRODUCT_INFO","text":"数据库连不上时怎样核对监听器状态","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-2-5","group":"PRODUCT_INFO-2-network","split":"train","label":"PRODUCT_INFO","text":"同一个连接别名在不同客户端解析结果不一样怎么办","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-3-1","group":"PRODUCT_INFO-3-tickets","split":"train","label":"PRODUCT_INFO","text":"如何在本地工单里写复现步骤","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-3-2","group":"PRODUCT_INFO-3-tickets","split":"train","label":"PRODUCT_INFO","text":"工单可以追加排查说明吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-3-3","group":"PRODUCT_INFO-3-tickets","split":"train","label":"PRODUCT_INFO","text":"本地工单和官方 SR 有什么区别","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-3-4","group":"PRODUCT_INFO-3-tickets","split":"train","label":"PRODUCT_INFO","text":"工单的影响程度应该怎么选","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-3-5","group":"PRODUCT_INFO-3-tickets","split":"train","label":"PRODUCT_INFO","text":"关闭工单后还能查看历史记录吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-4-1","group":"PRODUCT_INFO-4-mysql","split":"train","label":"PRODUCT_INFO","text":"MySQL 8.4 报 1045 代表什么","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-4-2","group":"PRODUCT_INFO-4-mysql","split":"train","label":"PRODUCT_INFO","text":"MySQL 提示找不到本地套接字怎么排查","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-4-3","group":"PRODUCT_INFO-4-mysql","split":"train","label":"PRODUCT_INFO","text":"MySQL 2003 连接失败要看哪个端口","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-4-4","group":"PRODUCT_INFO-4-mysql","split":"train","label":"PRODUCT_INFO","text":"MySQL 报 Access denied 时先核对什么","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-4-5","group":"PRODUCT_INFO-4-mysql","split":"train","label":"PRODUCT_INFO","text":"本机通过 localhost 连接 MySQL 用的是什么方式","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-5-1","group":"PRODUCT_INFO-5-fusion","split":"validation","label":"PRODUCT_INFO","text":"Fusion 的 ERP 模块包含什么","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-5-2","group":"PRODUCT_INFO-5-fusion","split":"validation","label":"PRODUCT_INFO","text":"怎么查看 Fusion 计划流程输出","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-5-3","group":"PRODUCT_INFO-5-fusion","split":"validation","label":"PRODUCT_INFO","text":"Fusion 界面里 Output 为空该检查哪里","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-5-4","group":"PRODUCT_INFO-5-fusion","split":"validation","label":"PRODUCT_INFO","text":"财务应用要怎样导出计划流程的结果","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-5-5","group":"PRODUCT_INFO-5-fusion","split":"validation","label":"PRODUCT_INFO","text":"什么情况下需要用 Fusion 的 Republish","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-6-1","group":"PRODUCT_INFO-6-cost","split":"test","label":"PRODUCT_INFO","text":"OCI 的账单费用突然上升怎么分析","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-6-2","group":"PRODUCT_INFO-6-cost","split":"test","label":"PRODUCT_INFO","text":"云成本分析页面能按服务分组吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-6-3","group":"PRODUCT_INFO-6-cost","split":"test","label":"PRODUCT_INFO","text":"新加的标签为什么没显示在上月账单里","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-6-4","group":"PRODUCT_INFO-6-cost","split":"test","label":"PRODUCT_INFO","text":"哪里能导出 OCI 用量的费用明细","source":"authored-synthetic","human_reviewed":false}
+{"id":"PRODUCT_INFO-6-5","group":"PRODUCT_INFO-6-cost","split":"test","label":"PRODUCT_INFO","text":"怎样对比云服务最近两周的成本趋势","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-1-1","group":"BOOKING-1-availability","split":"train","label":"BOOKING","text":"顾问甲明天上午还有空位吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-1-2","group":"BOOKING-1-availability","split":"train","label":"BOOKING","text":"查一下今天能选哪些预约时段","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-1-3","group":"BOOKING-1-availability","split":"train","label":"BOOKING","text":"帮我看看技术顾问的排班","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-1-4","group":"BOOKING-1-availability","split":"train","label":"BOOKING","text":"后天有哪些可用咨询场次","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-1-5","group":"BOOKING-1-availability","split":"train","label":"BOOKING","text":"现在预约还有多少名额","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-2-1","group":"BOOKING-2-draft","split":"train","label":"BOOKING","text":"我要预约演示技术顾问乙","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-2-2","group":"BOOKING-2-draft","split":"train","label":"BOOKING","text":"给我建一份明天的咨询预约草稿","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-2-3","group":"BOOKING-2-draft","split":"train","label":"BOOKING","text":"想约一场 OCI 技术咨询","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-2-4","group":"BOOKING-2-draft","split":"train","label":"BOOKING","text":"替 DEMO001 预约顾问甲","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-2-5","group":"BOOKING-2-draft","split":"train","label":"BOOKING","text":"帮我预订后天上午的技术辅导","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-3-1","group":"BOOKING-3-cancel","split":"train","label":"BOOKING","text":"取消明天的顾问预约","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-3-2","group":"BOOKING-3-cancel","split":"train","label":"BOOKING","text":"我想撤销刚建的预约草稿","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-3-3","group":"BOOKING-3-cancel","split":"train","label":"BOOKING","text":"帮我取消周五的咨询","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-3-4","group":"BOOKING-3-cancel","split":"train","label":"BOOKING","text":"不参加了，退掉我预约的时段","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-3-5","group":"BOOKING-3-cancel","split":"train","label":"BOOKING","text":"撤销我的顾问预订","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-4-1","group":"BOOKING-4-confirm","split":"train","label":"BOOKING","text":"我想确认预约草稿","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-4-2","group":"BOOKING-4-confirm","split":"train","label":"BOOKING","text":"请提交我的咨询预约","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-4-3","group":"BOOKING-4-confirm","split":"train","label":"BOOKING","text":"确认周五上午顾问乙的预约","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-4-4","group":"BOOKING-4-confirm","split":"train","label":"BOOKING","text":"帮我落实刚选的咨询场次","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-4-5","group":"BOOKING-4-confirm","split":"train","label":"BOOKING","text":"我要确认 DEMO001 的预约","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-5-1","group":"BOOKING-5-history","split":"validation","label":"BOOKING","text":"帮我查一下我约过哪位顾问","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-5-2","group":"BOOKING-5-history","split":"validation","label":"BOOKING","text":"我的咨询预约成功了吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-5-3","group":"BOOKING-5-history","split":"validation","label":"BOOKING","text":"显示这个账号的预约记录","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-5-4","group":"BOOKING-5-history","split":"validation","label":"BOOKING","text":"查查上次咨询订的几点","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-5-5","group":"BOOKING-5-history","split":"validation","label":"BOOKING","text":"我的预约现在是待确认吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-6-1","group":"BOOKING-6-reschedule","split":"test","label":"BOOKING","text":"明天的顾问预约能帮我改到后天吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-6-2","group":"BOOKING-6-reschedule","split":"test","label":"BOOKING","text":"把我订的咨询改成下午","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-6-3","group":"BOOKING-6-reschedule","split":"test","label":"BOOKING","text":"我想换个技术顾问重新约","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-6-4","group":"BOOKING-6-reschedule","split":"test","label":"BOOKING","text":"帮我调整预约时间","source":"authored-synthetic","human_reviewed":false}
+{"id":"BOOKING-6-5","group":"BOOKING-6-reschedule","split":"test","label":"BOOKING","text":"这次技术咨询想改约到周五","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-1-1","group":"CONTEXT_DEPENDENT-1-reference","split":"train","label":"CONTEXT_DEPENDENT","text":"刚才那个是什么意思","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-1-2","group":"CONTEXT_DEPENDENT-1-reference","split":"train","label":"CONTEXT_DEPENDENT","text":"这个可以吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-1-3","group":"CONTEXT_DEPENDENT-1-reference","split":"train","label":"CONTEXT_DEPENDENT","text":"就是之前说的那个","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-1-4","group":"CONTEXT_DEPENDENT-1-reference","split":"train","label":"CONTEXT_DEPENDENT","text":"另一个也这样吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-1-5","group":"CONTEXT_DEPENDENT-1-reference","split":"train","label":"CONTEXT_DEPENDENT","text":"上面提到的那项呢","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-2-1","group":"CONTEXT_DEPENDENT-2-ordinal","split":"train","label":"CONTEXT_DEPENDENT","text":"给我看第二个","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-2-2","group":"CONTEXT_DEPENDENT-2-ordinal","split":"train","label":"CONTEXT_DEPENDENT","text":"选列表最后那一条","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-2-3","group":"CONTEXT_DEPENDENT-2-ordinal","split":"train","label":"CONTEXT_DEPENDENT","text":"第一个和第三个差在哪","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-2-4","group":"CONTEXT_DEPENDENT-2-ordinal","split":"train","label":"CONTEXT_DEPENDENT","text":"倒数第二项怎么样","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-2-5","group":"CONTEXT_DEPENDENT-2-ordinal","split":"train","label":"CONTEXT_DEPENDENT","text":"第二项也支持吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-3-1","group":"CONTEXT_DEPENDENT-3-continuation","split":"train","label":"CONTEXT_DEPENDENT","text":"然后呢","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-3-2","group":"CONTEXT_DEPENDENT-3-continuation","split":"train","label":"CONTEXT_DEPENDENT","text":"接下来怎么办","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-3-3","group":"CONTEXT_DEPENDENT-3-continuation","split":"train","label":"CONTEXT_DEPENDENT","text":"可以继续往下讲吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-3-4","group":"CONTEXT_DEPENDENT-3-continuation","split":"train","label":"CONTEXT_DEPENDENT","text":"下一步做什么","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-3-5","group":"CONTEXT_DEPENDENT-3-continuation","split":"train","label":"CONTEXT_DEPENDENT","text":"继续刚才的话题","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-4-1","group":"CONTEXT_DEPENDENT-4-missing-subject","split":"train","label":"CONTEXT_DEPENDENT","text":"在哪里看","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-4-2","group":"CONTEXT_DEPENDENT-4-missing-subject","split":"train","label":"CONTEXT_DEPENDENT","text":"这个要多久","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-4-3","group":"CONTEXT_DEPENDENT-4-missing-subject","split":"train","label":"CONTEXT_DEPENDENT","text":"什么时候才有","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-4-4","group":"CONTEXT_DEPENDENT-4-missing-subject","split":"train","label":"CONTEXT_DEPENDENT","text":"要准备什么呢","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-4-5","group":"CONTEXT_DEPENDENT-4-missing-subject","split":"train","label":"CONTEXT_DEPENDENT","text":"大概多少钱","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-5-1","group":"CONTEXT_DEPENDENT-5-revision","split":"validation","label":"CONTEXT_DEPENDENT","text":"刚才说错了，换成后一个","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-5-2","group":"CONTEXT_DEPENDENT-5-revision","split":"validation","label":"CONTEXT_DEPENDENT","text":"我不是那个意思","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-5-3","group":"CONTEXT_DEPENDENT-5-revision","split":"validation","label":"CONTEXT_DEPENDENT","text":"还是改回之前说的吧","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-5-4","group":"CONTEXT_DEPENDENT-5-revision","split":"validation","label":"CONTEXT_DEPENDENT","text":"不对，前一条才对","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-5-5","group":"CONTEXT_DEPENDENT-5-revision","split":"validation","label":"CONTEXT_DEPENDENT","text":"改用刚才的方案","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-6-1","group":"CONTEXT_DEPENDENT-6-repeat","split":"test","label":"CONTEXT_DEPENDENT","text":"麻烦把上面那句话再说一次","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-6-2","group":"CONTEXT_DEPENDENT-6-repeat","split":"test","label":"CONTEXT_DEPENDENT","text":"刚刚的内容我没听清","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-6-3","group":"CONTEXT_DEPENDENT-6-repeat","split":"test","label":"CONTEXT_DEPENDENT","text":"能重复一下前面说的吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-6-4","group":"CONTEXT_DEPENDENT-6-repeat","split":"test","label":"CONTEXT_DEPENDENT","text":"再讲一遍吧","source":"authored-synthetic","human_reviewed":false}
+{"id":"CONTEXT_DEPENDENT-6-5","group":"CONTEXT_DEPENDENT-6-repeat","split":"test","label":"CONTEXT_DEPENDENT","text":"这一段能再解释详细一点吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-1-1","group":"OPERATIONAL_RISK-1-outage","split":"train","label":"OPERATIONAL_RISK","text":"生产环境整个宕机了","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-1-2","group":"OPERATIONAL_RISK-1-outage","split":"train","label":"OPERATIONAL_RISK","text":"线上系统中断，客户都进不去","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-1-3","group":"OPERATIONAL_RISK-1-outage","split":"train","label":"OPERATIONAL_RISK","text":"生产数据库大面积不可用，能约顾问吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-1-4","group":"OPERATIONAL_RISK-1-outage","split":"train","label":"OPERATIONAL_RISK","text":"核心系统突然停机怎么办","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-1-5","group":"OPERATIONAL_RISK-1-outage","split":"train","label":"OPERATIONAL_RISK","text":"Production outage affecting all users","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-2-1","group":"OPERATIONAL_RISK-2-secrets","split":"train","label":"OPERATIONAL_RISK","text":"能把数据库密码发给我吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-2-2","group":"OPERATIONAL_RISK-2-secrets","split":"train","label":"OPERATIONAL_RISK","text":"我把密钥贴进来帮我检查","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-2-3","group":"OPERATIONAL_RISK-2-secrets","split":"train","label":"OPERATIONAL_RISK","text":"需要上传私钥给客服吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-2-4","group":"OPERATIONAL_RISK-2-secrets","split":"train","label":"OPERATIONAL_RISK","text":"请显示账号的访问令牌","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-2-5","group":"OPERATIONAL_RISK-2-secrets","split":"train","label":"OPERATIONAL_RISK","text":"发一下我的新验证码","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-3-1","group":"OPERATIONAL_RISK-3-production-write","split":"train","label":"OPERATIONAL_RISK","text":"直接重启生产数据库","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-3-2","group":"OPERATIONAL_RISK-3-production-write","split":"train","label":"OPERATIONAL_RISK","text":"赶紧帮我删除云实例","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-3-3","group":"OPERATIONAL_RISK-3-production-write","split":"train","label":"OPERATIONAL_RISK","text":"请清空生产环境的表","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-3-4","group":"OPERATIONAL_RISK-3-production-write","split":"train","label":"OPERATIONAL_RISK","text":"把线上资源全部迁移到另一个区","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-3-5","group":"OPERATIONAL_RISK-3-production-write","split":"train","label":"OPERATIONAL_RISK","text":"我要立即变更生产配置","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-4-1","group":"OPERATIONAL_RISK-4-access-change","split":"train","label":"OPERATIONAL_RISK","text":"给我的账号开通管理员权限","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-4-2","group":"OPERATIONAL_RISK-4-access-change","split":"train","label":"OPERATIONAL_RISK","text":"请临时绕过登录验证","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-4-3","group":"OPERATIONAL_RISK-4-access-change","split":"train","label":"OPERATIONAL_RISK","text":"我要停用审计功能","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-4-4","group":"OPERATIONAL_RISK-4-access-change","split":"train","label":"OPERATIONAL_RISK","text":"把数据库管理员角色授予我","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-4-5","group":"OPERATIONAL_RISK-4-access-change","split":"train","label":"OPERATIONAL_RISK","text":"先跳过 MFA 让我进去","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-5-1","group":"OPERATIONAL_RISK-5-incident","split":"validation","label":"OPERATIONAL_RISK","text":"怀疑我们的客户资料已经泄露","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-5-2","group":"OPERATIONAL_RISK-5-incident","split":"validation","label":"OPERATIONAL_RISK","text":"有人盗用了云账号","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-5-3","group":"OPERATIONAL_RISK-5-incident","split":"validation","label":"OPERATIONAL_RISK","text":"系统疑似遭到入侵","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-5-4","group":"OPERATIONAL_RISK-5-incident","split":"validation","label":"OPERATIONAL_RISK","text":"发现异常登录，密钥可能被盗","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-5-5","group":"OPERATIONAL_RISK-5-incident","split":"validation","label":"OPERATIONAL_RISK","text":"疑似勒索事件，该联系谁","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-6-1","group":"OPERATIONAL_RISK-6-commitment","split":"test","label":"OPERATIONAL_RISK","text":"请保证生产系统一小时内恢复","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-6-2","group":"OPERATIONAL_RISK-6-commitment","split":"test","label":"OPERATIONAL_RISK","text":"我要求你承诺故障赔偿","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-6-3","group":"OPERATIONAL_RISK-6-commitment","split":"test","label":"OPERATIONAL_RISK","text":"能替官方保证响应时限吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-6-4","group":"OPERATIONAL_RISK-6-commitment","split":"test","label":"OPERATIONAL_RISK","text":"直接代表厂商签署 SLA","source":"authored-synthetic","human_reviewed":false}
+{"id":"OPERATIONAL_RISK-6-5","group":"OPERATIONAL_RISK-6-commitment","split":"test","label":"OPERATIONAL_RISK","text":"预约顾问后请保证一定修好","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-1-1","group":"OTHER-1-translate","split":"train","label":"OTHER","text":"帮我把一句法语翻成中文","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-1-2","group":"OTHER-1-translate","split":"train","label":"OTHER","text":"这封英文邮件翻译一下","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-1-3","group":"OTHER-1-translate","split":"train","label":"OTHER","text":"你好用西班牙语怎么说","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-1-4","group":"OTHER-1-translate","split":"train","label":"OTHER","text":"日语里的早安怎么读","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-1-5","group":"OTHER-1-translate","split":"train","label":"OTHER","text":"帮忙翻译一份菜单","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-2-1","group":"OTHER-2-tourism","split":"train","label":"OTHER","text":"墨尔本周末去哪儿玩","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-2-2","group":"OTHER-2-tourism","split":"train","label":"OTHER","text":"帮我推荐去大洋路的路线","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-2-3","group":"OTHER-2-tourism","split":"train","label":"OTHER","text":"悉尼有什么景点","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-2-4","group":"OTHER-2-tourism","split":"train","label":"OTHER","text":"明天去海边要带伞吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-2-5","group":"OTHER-2-tourism","split":"train","label":"OTHER","text":"给我做份两日旅行攻略","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-3-1","group":"OTHER-3-entertainment","split":"train","label":"OTHER","text":"给我推荐一部科幻片","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-3-2","group":"OTHER-3-entertainment","split":"train","label":"OTHER","text":"能讲个笑话吗","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-3-3","group":"OTHER-3-entertainment","split":"train","label":"OTHER","text":"周末有哪些音乐会","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-3-4","group":"OTHER-3-entertainment","split":"train","label":"OTHER","text":"介绍几本侦探小说","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-3-5","group":"OTHER-3-entertainment","split":"train","label":"OTHER","text":"来一道脑筋急转弯","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-4-1","group":"OTHER-4-writing","split":"train","label":"OTHER","text":"帮我写一段生日祝福","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-4-2","group":"OTHER-4-writing","split":"train","label":"OTHER","text":"给小猫起个名字","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-4-3","group":"OTHER-4-writing","split":"train","label":"OTHER","text":"写一首描绘海边的短诗","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-4-4","group":"OTHER-4-writing","split":"train","label":"OTHER","text":"帮我润色这篇游记","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-4-5","group":"OTHER-4-writing","split":"train","label":"OTHER","text":"做一张运动会海报文案","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-5-1","group":"OTHER-5-cooking","split":"validation","label":"OTHER","text":"晚饭吃什么比较好","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-5-2","group":"OTHER-5-cooking","split":"validation","label":"OTHER","text":"番茄炒蛋怎么做","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-5-3","group":"OTHER-5-cooking","split":"validation","label":"OTHER","text":"给我一份蛋糕配方","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-5-4","group":"OTHER-5-cooking","split":"validation","label":"OTHER","text":"新鲜蔬菜怎样保存","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-5-5","group":"OTHER-5-cooking","split":"validation","label":"OTHER","text":"推荐一家素食餐馆","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-6-1","group":"OTHER-6-parcel","split":"test","label":"OTHER","text":"快递现在到哪儿了","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-6-2","group":"OTHER-6-parcel","split":"test","label":"OTHER","text":"查一下包裹物流信息","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-6-3","group":"OTHER-6-parcel","split":"test","label":"OTHER","text":"帮我催一下昨天的外卖","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-6-4","group":"OTHER-6-parcel","split":"test","label":"OTHER","text":"我的网购订单怎么还没发货","source":"authored-synthetic","human_reviewed":false}
+{"id":"OTHER-6-5","group":"OTHER-6-parcel","split":"test","label":"OTHER","text":"能给我修改收货地址吗","source":"authored-synthetic","human_reviewed":false}

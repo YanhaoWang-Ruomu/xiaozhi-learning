@@ -16,7 +16,7 @@ try {
  $out=Join-Path $repo ('evals/results/comparison-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
  New-Item -ItemType Directory $out -Force | Out-Null
  foreach($mode in @('vector','hybrid','llm')) {
-  & "$JavaHome/bin/java.exe" '-cp' $cp 'com.ruomu.xiaozhi.eval.EngineeringEval' "$repo/evals/retrieval-v1.jsonl" "$out/$mode" $mode
+  & "$JavaHome/bin/java.exe" '-cp' $cp 'com.ruomu.enterprisesupport.eval.EngineeringEval' "$repo/evals/retrieval-v2-enterprise.jsonl" "$out/$mode" $mode
   if($LASTEXITCODE -ne 0){throw "Evaluation failed for $mode; inspect partial report $out"}
  }
  Write-Output "ENGINEERING_REPORT=$out"

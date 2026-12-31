@@ -34,7 +34,7 @@ try {
     $dirty = [bool](& git status --porcelain)
     $output = Join-Path $root ('backend/target/eval-runs/' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0,8))
     New-Item -ItemType Directory -Force -Path (Split-Path $output -Parent) | Out-Null
-    & (Join-Path $JavaHome 'bin/java.exe') '-Dfile.encoding=UTF-8' -cp $cp com.ruomu.xiaozhi.eval.RetrievalEval live (Join-Path $root 'evals/retrieval-v1.jsonl') $output $head $dirty.ToString().ToLowerInvariant()
+    & (Join-Path $JavaHome 'bin/java.exe') '-Dfile.encoding=UTF-8' -cp $cp com.ruomu.enterprisesupport.eval.RetrievalEval live (Join-Path $root 'evals/retrieval-v2-enterprise.jsonl') $output $head $dirty.ToString().ToLowerInvariant()
     if ($LASTEXITCODE -ne 0) { throw "Live retrieval evaluation incomplete. Inspect report if created: $output" }
     Write-Output 'EVAL_LIVE_COMPLETE: baseline collected, not a model-answer quality pass.'
 } finally {

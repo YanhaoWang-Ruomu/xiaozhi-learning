@@ -8,8 +8,8 @@ target/
 node_modules/
 dist/
 coverage/
-/xiaozhi-ui/test-results/
-/xiaozhi-ui/.vitest/
+/frontend/test-results/
+/frontend/.vitest/
 
 # IDE and operating system
 .idea/
@@ -62,3 +62,5 @@ worker.lock
 # Optional intent experiment model and local outputs
 /ml-intent/runs/
 *.joblib
+
+/frontend/dist-demo/

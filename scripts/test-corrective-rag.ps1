@@ -14,7 +14,7 @@ foreach ($name in $names) { $saved[$name] = [Environment]::GetEnvironmentVariabl
 Push-Location $root
 try {
     $env:JAVA_HOME = $JavaHome
-    & $MavenCommand -B -ntp -f backend/pom.xml '-Dtest=CorrectiveKnowledgeServiceTest,EvidenceBoundAnswerTest' test
+    & $MavenCommand -B -ntp -f backend/pom.xml '-Dtest=RetrievalEvalTest,CorrectiveKnowledgeServiceTest,EvidenceBoundAnswerTest' test
     if ($LASTEXITCODE -ne 0) { throw 'Offline tests failed; no cloud calls made.' }
     if (!$Live) { Write-Output 'CORRECTIVE_OFFLINE_OK: deterministic contracts only.'; return }
     foreach ($name in $names) {
@@ -28,9 +28,10 @@ try {
     $cp = (Join-Path $root 'backend/target/test-classes') + ';' + (Join-Path $root 'backend/target/classes') + ';' +
         (Get-Content (Join-Path $root 'backend/target/corrective-classpath.txt') -Raw -Encoding UTF8).Trim()
     $prefix = if ($Challenge) { 'evidence-challenge-' } else { 'corrective-rag-' }
-    $output = Join-Path $root ('evals/results/' + $prefix + (Get-Date -Format 'yyyyMMdd-HHmmss'))
-    $class = if ($Challenge) { 'com.ruomu.xiaozhi.service.EvidenceChallengeEval' } else { 'com.ruomu.xiaozhi.service.CorrectiveRagEval' }
-    $dataset = if ($Challenge) { 'evals/evidence-challenge-v1.json' } else { 'evals/retrieval-v1.jsonl' }
+    New-Item -ItemType Directory -Force -Path (Join-Path $root 'evals/enterprise') | Out-Null
+    $output = Join-Path $root ('evals/enterprise/' + $prefix + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+    $class = if ($Challenge) { 'com.ruomu.enterprisesupport.service.EvidenceChallengeEval' } else { 'com.ruomu.enterprisesupport.service.CorrectiveRagEval' }
+    $dataset = if ($Challenge) { 'evals/evidence-challenge-v2-enterprise.json' } else { 'evals/retrieval-v2-enterprise.jsonl' }
     & (Join-Path $JavaHome 'bin/java.exe') '-Dfile.encoding=UTF-8' -cp $cp $class (Join-Path $root $dataset) $output
     if ($LASTEXITCODE -ne 0) { throw "Evaluation failed or incomplete; preserve report: $output" }
     Write-Output "CORRECTIVE_LIVE_COMPLETE: inspect evidence and regression differences in $output"

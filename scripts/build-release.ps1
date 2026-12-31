@@ -3,7 +3,7 @@ $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 $repo=Split-Path $PSScriptRoot -Parent
 if($JavaHome){$env:JAVA_HOME=$JavaHome;$env:PATH="$JavaHome\bin;$env:PATH"}
-if(-not $OutputRoot){$OutputRoot=Join-Path (Split-Path $repo -Parent) 'xiaozhi-learning-releases'}
+if(-not $OutputRoot){$OutputRoot=Join-Path (Split-Path $repo -Parent) 'oracle-ecosystem-support-ai-releases'}
 $OutputRoot=[IO.Path]::GetFullPath($OutputRoot)
 $repoPrefix=[IO.Path]::GetFullPath($repo).TrimEnd('\')+'\'
 if($OutputRoot.StartsWith($repoPrefix,[StringComparison]::OrdinalIgnoreCase) -or $OutputRoot -eq $repo){throw 'OutputRoot must be outside the source repository'}
@@ -12,11 +12,11 @@ $stamp=Get-Date -Format 'yyyyMMdd-HHmmss'
 $commit=(& git -C $repo rev-parse --short HEAD).Trim()
 if($LASTEXITCODE -ne 0){throw 'Cannot read Git revision'}
 $dirty=(@(& git -C $repo status --porcelain).Count -gt 0)
-$dest=Join-Path $OutputRoot "xiaozhi-$stamp-$commit"
+$dest=Join-Path $OutputRoot "enterprise-support-$stamp-$commit"
 if(Test-Path $dest){throw 'Release directory already exists'}
 New-Item -ItemType Directory -Path $dest | Out-Null
 try{
- Push-Location "$repo\xiaozhi-ui"
+ Push-Location "$repo\frontend"
  try{
   & $NpmCommand ci
   if($LASTEXITCODE -ne 0){throw 'npm ci failed'}
@@ -26,24 +26,24 @@ try{
   if($LASTEXITCODE -ne 0){throw 'Frontend audit failed'}
   & $NpmCommand run build
   if($LASTEXITCODE -ne 0){throw 'Frontend build failed'}
+  & $NpmCommand run build:demo
+  if($LASTEXITCODE -ne 0){throw 'Standalone preview build failed'}
  }finally{Pop-Location}
- if(-not (Test-Path "$repo\xiaozhi-ui\dist\index.html")){throw 'Vue index missing'}
+ if(-not (Test-Path "$repo\frontend\dist\index.html")){throw 'Vue index missing'}
  Push-Location "$repo\backend"
  try{
   & $MavenCommand '-Prelease-ui' clean verify
   if($LASTEXITCODE -ne 0){throw 'Backend release build failed'}
  }finally{Pop-Location}
- Copy-Item "$repo\backend\target\backend-1.0-SNAPSHOT.jar" "$dest\xiaozhi.jar"
+ Copy-Item "$repo\backend\target\enterprise-support-backend-1.0-SNAPSHOT.jar" "$dest\enterprise-support.jar"
  New-Item -ItemType Directory "$dest\config","$dest\sql" | Out-Null
  Copy-Item "$repo\deploy\application.properties.example" "$dest\config\application.properties"
  Copy-Item "$repo\deploy\start.ps1" "$dest\start.ps1"
- Copy-Item "$repo\docs\RELEASE.md" "$dest\README.md"
- Copy-Item "$repo\docs\BACKUP_RESTORE.md" "$dest\BACKUP_RESTORE.md"
- Copy-Item "$repo\sql\*.sql" "$dest\sql\"
+ Copy-Item "$repo\frontend\dist-demo\oracle-support.html" "$dest\oracle-support.html"
  & $PythonCommand "$repo\scripts\stage-release-extras.py" --source $repo --release $dest
  if($LASTEXITCODE -ne 0){throw 'Optional module staging failed'}
  (& git -C $repo rev-parse HEAD).Trim() | Set-Content "$dest\COMMIT.txt" -Encoding ASCII
- & $PythonCommand "$repo\scripts\check-release.py" --jar "$dest\xiaozhi.jar" --dist "$repo\xiaozhi-ui\dist" --release-dir $dest
+ & $PythonCommand "$repo\scripts\check-release.py" --jar "$dest\enterprise-support.jar" --dist "$repo\frontend\dist" --demo "$repo\frontend\dist-demo\oracle-support.html" --release-dir $dest
  if($LASTEXITCODE -ne 0){throw 'Release content verification failed'}
  $meta=[ordered]@{builtAt=(Get-Date).ToUniversalTime().ToString('o');sourceCommit=$commit;workingTreeDirty=$dirty;scope='local single-instance';java='17';databaseIntegrationTests='not run by this script; require scripts/test-mysql.ps1 or successful CI'}
  $meta | ConvertTo-Json | Set-Content "$dest\release.json" -Encoding UTF8

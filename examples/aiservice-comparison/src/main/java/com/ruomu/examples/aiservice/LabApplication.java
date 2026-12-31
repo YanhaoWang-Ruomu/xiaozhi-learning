@@ -14,7 +14,7 @@ public class LabApplication {
                 .web(WebApplicationType.NONE).run(args)) {
             var manual = context.getBean(ManualAssistant.class);
             var declarative = context.getBean(DeclarativeAssistant.class);
-            String date = LocalDate.now(ZoneId.of("Asia/Shanghai")).toString();
+            String date = LocalDate.now(ZoneId.of("Australia/Melbourne")).toString();
             for (String input : List.of("round-1", "round-2", "查询演示规则")) {
                 String left = manual.chat("comparison-a", input, date);
                 String right = declarative.chat("comparison-a", input, date);

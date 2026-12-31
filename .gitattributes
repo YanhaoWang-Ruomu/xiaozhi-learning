@@ -16,3 +16,7 @@ ml-intent/data/*.jsonl text eol=lf
 ml-intent/*.py text eol=lf
 ml-intent/requirements.txt text eol=lf
 evals/ml-intent/**/*.csv text eol=lf
+
+backend/src/main/resources/knowledge/*.txt text eol=lf
+evals/*.jsonl text eol=lf
+evals/**/*.jsonl text eol=lf

@@ -7,7 +7,7 @@ param(
     [string]$MySqlHome = "$env:ProgramFiles\MySQL\MySQL Server 8.4",
     [string]$JavaHome = $env:JAVA_HOME,
     [string]$MavenCommand = 'mvn.cmd',
-    [string]$TestWorkRoot = (Join-Path $PSScriptRoot '..\..\xiaozhi-learning-backups')
+    [string]$TestWorkRoot = (Join-Path $PSScriptRoot '..\..\oracle-ecosystem-support-ai-backups')
 )
 
 # Starts only a disposable loopback instance. Never reads the business MySQL configuration/password.
@@ -29,14 +29,14 @@ finally { $mongoProbe.Dispose() }
 
 $TestWorkRoot = [IO.Path]::GetFullPath($TestWorkRoot)
 if ($TestWorkRoot -match '[^\x00-\x7F]') { throw 'Pass -TestWorkRoot with an ASCII-only path for MySQL on Windows.' }
-$work = Join-Path $TestWorkRoot ('xiaozhi-mysql-test-' + [guid]::NewGuid().ToString('N'))
+$work = Join-Path $TestWorkRoot ('enterprise-support-mysql-test-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory $work | Out-Null
 $data = Join-Path $work 'data'
 $server = $null
 $result = 1
 $oldJava = $env:JAVA_HOME
-$oldUser = $env:XIAOZHI_TEST_MYSQL_USER
-$oldPassword = $env:XIAOZHI_TEST_MYSQL_PASSWORD
+$oldUser = $env:ENTERPRISE_TEST_MYSQL_USER
+$oldPassword = $env:ENTERPRISE_TEST_MYSQL_PASSWORD
 try {
     $init = Start-Process -FilePath $serverExe -ArgumentList @('--no-defaults', '--initialize-insecure',
         ('"--basedir=' + $MySqlHome + '"'), ('"--datadir=' + $data + '"')) -PassThru -Wait -WindowStyle Hidden `
@@ -57,13 +57,13 @@ try {
     }
     if (!$ready) { throw 'Temporary MySQL startup timed out.' }
     $env:JAVA_HOME = $JavaHome
-    $env:XIAOZHI_TEST_MYSQL_USER = 'root'
-    $env:XIAOZHI_TEST_MYSQL_PASSWORD = ''
+    $env:ENTERPRISE_TEST_MYSQL_USER = 'root'
+    $env:ENTERPRISE_TEST_MYSQL_PASSWORD = ''
     Push-Location (Join-Path $PSScriptRoot '..\backend')
     try {
         # PowerShell 5 treats native stderr warnings as ErrorRecords; trust the Maven exit code.
         $ErrorActionPreference = 'Continue'
-        & $mavenExe '-Dxiaozhi.auth.integration=true' '-Dxiaozhi.mysql.integration=true' verify *> "$work\maven.log"
+        & $mavenExe '-Denterprise.auth.integration=true' '-Denterprise.mysql.integration=true' verify *> "$work\maven.log"
         $result = $LASTEXITCODE
         if ($result -eq 0 -and ($LiveAi -or $MultiTurnAi)) {
             $liveNames = if ($MultiTurnAi) { @('DASHSCOPE_API_KEY') } else { @('DASHSCOPE_API_KEY','PINECONE_API_KEY','PINECONE_INDEX_HOST') }
@@ -79,9 +79,9 @@ try {
             $out = Join-Path $PSScriptRoot ('../evals/results/' + $prefix + (Get-Date -Format 'yyyyMMdd-HHmmss'))
             New-Item -ItemType Directory (Split-Path $out) -Force | Out-Null
             if ($MultiTurnAi) {
-                & (Join-Path $JavaHome 'bin/java.exe') '-cp' $cp 'com.ruomu.xiaozhi.service.AgentMultiTurnEval' $out $AgentTrials $AgentScenarios $AgentTransport *> "$work/live-ai.log"
+                & (Join-Path $JavaHome 'bin/java.exe') '-cp' $cp 'com.ruomu.enterprisesupport.service.AgentMultiTurnEval' $out $AgentTrials $AgentScenarios $AgentTransport *> "$work/live-ai.log"
             } else {
-                & (Join-Path $JavaHome 'bin/java.exe') '-cp' $cp 'com.ruomu.xiaozhi.service.AppointmentMySqlIntegrationTest' $out *> "$work/live-ai.log"
+                & (Join-Path $JavaHome 'bin/java.exe') '-cp' $cp 'com.ruomu.enterprisesupport.service.AppointmentMySqlIntegrationTest' $out *> "$work/live-ai.log"
             }
             $result = $LASTEXITCODE
             Get-Content "$work/live-ai.log" -Tail 15
@@ -91,8 +91,8 @@ try {
     } finally { Pop-Location }
 } finally {
     $env:JAVA_HOME = $oldJava
-    $env:XIAOZHI_TEST_MYSQL_USER = $oldUser
-    $env:XIAOZHI_TEST_MYSQL_PASSWORD = $oldPassword
+    $env:ENTERPRISE_TEST_MYSQL_USER = $oldUser
+    $env:ENTERPRISE_TEST_MYSQL_PASSWORD = $oldPassword
     if ($server -and !$server.HasExited) {
         try {
             $stop = Start-Process -FilePath $adminExe -ArgumentList @('--no-defaults', '--protocol=tcp',

@@ -1,14 +1,20 @@
 param(
- [string]$JavaHome='F:\xiaozhi-medical\tools\jdk\jdk-17.0.20.1+1',
- [string]$MavenCommand='F:\xiaozhi-medical\tools\maven\apache-maven-3.9.11\bin\mvn.cmd',
- [string]$NodeCommand='F:\Node.js\node.exe',
- [string]$MySqlHome='C:\Program Files\MySQL\MySQL Server 8.4',
- [string]$MongoServer='F:\xiaozhi-medical\tools\mongodb\mongodb-win32-x86_64-windows-8.0.6\bin\mongod.exe',
- [string]$MongoTools='F:\xiaozhi-medical\tools\mongodb-database-tools-100.19.1\mongodb-database-tools-windows-x86_64-100.19.1\bin',
- [string]$WorkRoot='F:\xiaozhi-learning-backups'
+ [string]$JavaHome=$env:JAVA_HOME,
+ [string]$MavenCommand='mvn.cmd',
+ [string]$NodeCommand='node.exe',
+ [string]$MySqlHome="$env:ProgramFiles\MySQL\MySQL Server 8.4",
+ [string]$MongoServer='mongod.exe',
+ [string]$MongoTools='',
+ [string]$WorkRoot=(Join-Path $PSScriptRoot '..\..\enterprise-support-backups')
 )
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
+if(-not $JavaHome){throw 'Set JAVA_HOME or pass -JavaHome for Java 17'}
+$MavenCommand=(Get-Command $MavenCommand -ErrorAction Stop).Source
+$NodeCommand=(Get-Command $NodeCommand -ErrorAction Stop).Source
+$MongoServer=(Get-Command $MongoServer -ErrorAction Stop).Source
+if(-not $MongoTools){$MongoTools=Split-Path (Get-Command mongodump.exe -ErrorAction Stop).Source -Parent}
+$WorkRoot=[IO.Path]::GetFullPath($WorkRoot)
 $repo=Split-Path $PSScriptRoot -Parent
 $work=Join-Path $WorkRoot ('backup-drill-'+[guid]::NewGuid().ToString('N'))
 $java=Join-Path $JavaHome 'bin\java.exe'
@@ -25,6 +31,10 @@ foreach($port in @(13307,13308,27317,27318,18081,18082)){
 New-Item -ItemType Directory $work | Out-Null
 $owned=@()
 $passed=$false
+$originalEnv=@{}
+foreach($name in @('JAVA_HOME','DASHSCOPE_API_KEY','PINECONE_API_KEY','PINECONE_INDEX_HOST','MYSQL_PASSWORD','MYSQL_USERNAME')){
+ $originalEnv[$name]=[Environment]::GetEnvironmentVariable($name,'Process')
+}
 function Launch([string]$exe,[array]$arguments,[string]$name){
  $quoted=@($arguments | ForEach-Object {'"'+([string]$_).Replace('"','\"')+'"'})
  $p=Start-Process -FilePath $exe -ArgumentList $quoted -WorkingDirectory $work -PassThru -WindowStyle Hidden -RedirectStandardOutput "$work\$name.out.log" -RedirectStandardError "$work\$name.err.log"
@@ -59,9 +69,9 @@ function StartDb([string]$side,[int]$sqlPort,[int]$mongoPort){
 }
 function SqlArgs([int]$port){return @('--no-defaults','--protocol=tcp','--host=127.0.0.1',"--port=$port",'--user=root','--skip-password','--default-character-set=utf8mb4')}
 function AppArgs([int]$sqlPort,[int]$mongoPort){
- return @('-Dfile.encoding=UTF-8','-jar',"$repo\backend\target\backend-1.0-SNAPSHOT.jar",
- "--spring.datasource.url=jdbc:mysql://127.0.0.1:$sqlPort/xiaozhi_learning?sslMode=DISABLED&characterEncoding=UTF-8&connectionTimeZone=Asia/Shanghai",
- '--spring.datasource.username=root','--spring.datasource.password=',"--spring.data.mongodb.uri=mongodb://127.0.0.1:$mongoPort/xiaozhi_learning",
+ return @('-Dfile.encoding=UTF-8','-jar',"$repo\backend\target\enterprise-support-backend-1.0-SNAPSHOT.jar",
+ "--spring.datasource.url=jdbc:mysql://127.0.0.1:$sqlPort/enterprise_support?sslMode=DISABLED&characterEncoding=UTF-8&connectionTimeZone=Australia/Melbourne",
+ '--spring.datasource.username=root','--spring.datasource.password=',"--spring.data.mongodb.uri=mongodb://127.0.0.1:$mongoPort/enterprise_support",
  '--server.address=127.0.0.1','--server.servlet.session.cookie.secure=false')
 }
 function StopOwned($p){
@@ -82,11 +92,9 @@ try{
  }finally{Pop-Location}
  $script:classpath="$repo\backend\target\classes;"+[IO.File]::ReadAllText("$work\classpath.txt",[Text.Encoding]::UTF8).Trim()
  StartDb 'source' 13307 27317
- Run $mysql ((SqlArgs 13307)+@('--execute=CREATE DATABASE xiaozhi_learning CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;')) 'create-source-db'
  foreach($file in Get-ChildItem "$repo\sql\*.sql" | Sort-Object Name){
   Run $mysql ((SqlArgs 13307)+@("--execute=source $($file.FullName.Replace('\','/'));")) ('schema-'+$file.BaseName)
  }
- Run $java ((AppArgs 13307 27317)+@('--spring.main.web-application-type=none','--xiaozhi.appointment.import-from-mongo=true')) 'source-import'
  $app=Launch $java ((AppArgs 13307 27317)+@('--server.port=18081')) 'source-app'
  WaitPort 18081 $app
  Run $NodeCommand @("$repo\scripts\backup-restore-probe.mjs",'seed','18081',"$work\fixture.json") 'seed-api'
@@ -94,8 +102,8 @@ try{
  StopOwned $app
  Snapshot 'seed-memory'  13307 27317 "$work\fixture.json" 'seed-history'
  Snapshot 'snapshot' 13307 27317 "$work\source.json" 'snapshot-source'
- Run $mysqldump ((SqlArgs 13307)+@('--single-transaction','--quick','--no-tablespaces','--set-gtid-purged=OFF',"--result-file=$work\mysql.sql",'--databases','xiaozhi_learning')) 'dump-mysql'
- Run "$MongoTools\mongodump.exe" @('--uri=mongodb://127.0.0.1:27317','--db=xiaozhi_learning',"--archive=$work\mongo.archive.gz",'--gzip') 'dump-mongo'
+ Run $mysqldump ((SqlArgs 13307)+@('--single-transaction','--quick','--no-tablespaces','--set-gtid-purged=OFF',"--result-file=$work\mysql.sql",'--databases','enterprise_support')) 'dump-mysql'
+ Run "$MongoTools\mongodump.exe" @('--uri=mongodb://127.0.0.1:27317','--db=enterprise_support',"--archive=$work\mongo.archive.gz",'--gzip') 'dump-mongo'
  Snapshot 'snapshot' 13307 27317 "$work\source-after-dump.json" 'snapshot-source-after'
  if((Get-FileHash "$work\source.json").Hash -ne (Get-FileHash "$work\source-after-dump.json").Hash){throw 'Source changed during paired backup'}
  $hashes=@(Get-Item "$work\mysql.sql","$work\mongo.archive.gz" | ForEach-Object {
@@ -106,7 +114,7 @@ try{
  StartDb 'target' 13308 27318
  foreach($h in $hashes){if((Get-FileHash (Join-Path $work $h.file) -Algorithm SHA256).Hash -ne $h.sha256){throw 'Backup hash mismatch'}}
  Run $mysql ((SqlArgs 13308)+@("--execute=source $($work.Replace('\','/'))/mysql.sql;")) 'restore-mysql'
- Run "$MongoTools\mongorestore.exe" @('--uri=mongodb://127.0.0.1:27318',"--archive=$work\mongo.archive.gz",'--gzip','--nsInclude=xiaozhi_learning.*','--stopOnError') 'restore-mongo'
+ Run "$MongoTools\mongorestore.exe" @('--uri=mongodb://127.0.0.1:27318',"--archive=$work\mongo.archive.gz",'--gzip','--nsInclude=enterprise_support.*','--stopOnError') 'restore-mongo'
  Snapshot 'snapshot' 13308 27318 "$work\restored.json" 'snapshot-restored'
  if((Get-FileHash "$work\source.json").Hash -ne (Get-FileHash "$work\restored.json").Hash){throw 'Restored rows, schema, documents or indexes differ'}
  Write-Output 'EXACT_RESTORE_SNAPSHOT_OK'
@@ -120,6 +128,7 @@ try{
  $_.Exception.Message | Set-Content "$work\failure.txt" -Encoding UTF8
  throw
 }finally{
+ foreach($name in $originalEnv.Keys){[Environment]::SetEnvironmentVariable($name,$originalEnv[$name],'Process')}
  $cleanupOK=$true
  foreach($item in $owned){
   if($item.name -in @('source-mysql','target-mysql')){continue}

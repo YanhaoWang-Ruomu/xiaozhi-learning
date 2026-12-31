@@ -1,12 +1,18 @@
 {
-  "purpose": "Only previously reviewed public fictional DEMO001 teaching material and 24 synthetic questions; no database, accounts or conversation data.",
+  "version": "oracle-ecosystem-v2",
+  "purpose": "Public product summaries, fictional local support guides and 40 authored synthetic questions. No real account, ticket, customer or conversation data.",
   "destination": "https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank",
   "files": {
-    "evals/retrieval-v1.jsonl": "e0e8eae18a67dde3cd58ed6cedcf9db123187681943687cdde7a4413fa1784b7",
-    "backend/src/main/resources/knowledge/catalog.txt": "e40be93e9b2f6e6bd9902148737955ad2bf89f715d0061b949474f9500134ab7",
-    "backend/src/main/resources/knowledge/hospital-info.txt": "cdd1e8bae69b9f29e0a5d6d442b074eba99fc5ff9e168bb988fd20f94eb3684a",
-    "backend/src/main/resources/knowledge/appointment-guide.txt": "e595a77a8fb147b5c73e4f53e94374b73eb91e7b1e01e950eb73cb741b5d82b2",
-    "backend/src/main/resources/knowledge/knowledge-scope.txt": "8b043745adda1ed62b6c41d330d88c63162a36b8351f1df74c5a940d7f31aa3f",
-    "backend/src/main/resources/knowledge/visit-handbook.pdf": "a591069422150969561d839805309c7d9bfdc9dbf8c62ccd2e7161848b169fb3"
+    "evals/retrieval-v2-enterprise.jsonl": "90f620e00199d5e98b6afe24afc38a4a8f25e410782714156a949adc211509b9",
+    "backend/src/main/resources/knowledge/appointment-guide.txt": "bb3f12b1cf3a9cbdd67c0dfdec1e5a20d4d28c54c0bbafe5d9199cdfcb24fa84",
+    "backend/src/main/resources/knowledge/catalog.txt": "9d0468f93153fc80472018a77b687d00012bed66350b18cbc5a06e297ee33607",
+    "backend/src/main/resources/knowledge/customer-support.txt": "35028e5721f5bd1866d7ae832eb402a97728fe1d3c1f2fe13c9bfdeb08f0355f",
+    "backend/src/main/resources/knowledge/fusion.md": "1529d6f740aafb33207c9db6d5096fe0516c2acf6ab6b7465bf13824fcdf8682",
+    "backend/src/main/resources/knowledge/knowledge-scope.txt": "3ced44bc7a841bd71123f46a908c0976df7b575e6569d56852b18592bc4a8bbf",
+    "backend/src/main/resources/knowledge/mysql.md": "65f76347c375d8750094c127bf587ad082636895bd8f024188db582f034b5627",
+    "backend/src/main/resources/knowledge/oci-access.md": "44ec641afe6f392e9d1274bf4376ca220ca6faf9bc74638451d212b7baffa3e5",
+    "backend/src/main/resources/knowledge/oci-billing.md": "e759f2f80062068ce611adc12372e4c8aa7a38c16e1a4a91d8fc27744211980d",
+    "backend/src/main/resources/knowledge/oracle-database.md": "766fbb98adda1533eb9d2bc07176fdf9dde6353b715a6b6ef08c0900242fcdb0",
+    "backend/src/main/resources/knowledge/service-handbook.md": "559a7c9ff321f78bac573549456bcd3f780b7d7638c0e375fe078219245cff53"
   }
 }

@@ -1,0 +1,40 @@
+{"id": "R01", "category": "oci", "query": "OCI 是什么，它能提供哪些基础能力？", "evidence": [{"source": "knowledge/oci-access.md", "quote": "Oracle Cloud Infrastructure（OCI）提供计算、存储和网络等云服务"}]}
+{"id": "R02", "category": "oci", "query": "登录 OCI 控制台时应该先检查什么？", "evidence": [{"source": "knowledge/oci-access.md", "quote": "先从激活邮件核对云账户名（租户名）、用户名和登录入口。"}]}
+{"id": "R03", "category": "oci", "query": "我在云控制台看不到之前的计算实例，可能漏选了什么？", "evidence": [{"source": "knowledge/oci-access.md", "quote": "先核对控制台顶部的区域，再检查实例所在区间（Compartment）。"}]}
+{"id": "R04", "category": "oci", "query": "在哪能查到 OCI 服务限额、用量和剩余配额？", "evidence": [{"source": "knowledge/oci-access.md", "quote": "在治理与管理下打开 Limits, Quotas and Usage"}, {"source": "knowledge/oci-access.md", "quote": "比较 Service Limit（限额）、Usage（已用）与 Available（剩余）。"}]}
+{"id": "R05", "category": "billing", "query": "OCI 费用突然增加，怎么找出是哪个服务花的钱？", "evidence": [{"source": "knowledge/oci-billing.md", "quote": "选定异常日期和对照时段，按服务分组，再按区间或标签筛选以定位费用来源。"}]}
+{"id": "R06", "category": "billing", "query": "给资源加了新标签，为什么上个月的 OCI 成本报表还是查不到？", "evidence": [{"source": "knowledge/oci-billing.md", "quote": "给资源新增标签不会追溯修改此前费用的标签归属。"}]}
+{"id": "R07", "category": "official_support", "query": "付费 OCI 账号申请提高资源上限应走什么渠道？", "evidence": [{"source": "knowledge/oci-billing.md", "quote": "付费账户可在 OCI Support Center 申请技术支持、咨询账单或请求提高服务限额。"}]}
+{"id": "R08", "category": "official_support", "query": "只使用 Always Free 资源能提官方 SR 吗，遇到问题找谁？", "evidence": [{"source": "knowledge/oci-billing.md", "quote": "仅使用 Always Free 资源的客户不具备官方支持请求资格，可使用 Support Chat 或 Cloud Customer Connect。"}]}
+{"id": "R09", "category": "database", "query": "Oracle Database 返回 ORA-12154，客户端要排查哪份文件？", "evidence": [{"source": "knowledge/oracle-database.md", "quote": "若使用 tnsnames.ora，确认客户端读取的是预期文件、别名存在、括号配对且文件可读。"}]}
+{"id": "R10", "category": "database", "query": "ORA-12514 的排查流程是什么？", "evidence": [{"source": "knowledge/oracle-database.md", "quote": "核对 SERVICE_NAME，再请数据库管理员确认服务或可插拔数据库正在运行且已经注册。"}]}
+{"id": "R11", "category": "database", "query": "碰到 ORA-12541，如何检查连接目标？", "evidence": [{"source": "knowledge/oracle-database.md", "quote": "先核对连接所用的主机与端口，再由管理员确认相应端点上的监听服务状态。"}]}
+{"id": "R12", "category": "mysql", "query": "测试环境 MySQL 报错 2003，提示连接被拒绝，先排查哪里？", "evidence": [{"source": "knowledge/mysql.md", "quote": "先检查 MySQL 服务是否运行，再核对客户端目标主机和 TCP 端口是否与服务端监听配置一致。"}]}
+{"id": "R13", "category": "mysql", "query": "Unix 上 MySQL 本地连接报 2002，应确认哪个路径？", "evidence": [{"source": "knowledge/mysql.md", "quote": "客户端与服务端的套接字文件路径是否一致。"}]}
+{"id": "R14", "category": "mysql", "query": "MySQL 1045 报 Access denied 时，using password: YES 代表凭据是对的吗？", "evidence": [{"source": "knowledge/mysql.md", "quote": "using password: YES 仅表示尝试时提供了口令，不能证明口令正确。"}]}
+{"id": "R15", "category": "fusion", "query": "Fusion 的财务、供应链和人力资源分别属于哪些模块？", "evidence": [{"source": "knowledge/fusion.md", "quote": "ERP 涵盖财务、采购等业务，SCM 涵盖供应链与制造，HCM 涵盖人力资源与人才管理。"}]}
+{"id": "R16", "category": "fusion", "query": "Fusion 计划流程完成后去哪里下载输出？", "evidence": [{"source": "knowledge/fusion.md", "quote": "在 Process Details 的 Output 部分点击输出名称查看或下载。"}]}
+{"id": "R17", "category": "fusion", "query": "Fusion 流程详情里找不到 Output，有其他入口吗？", "evidence": [{"source": "knowledge/fusion.md", "quote": "若流程详情没有 Output，可查看 Log and Output 中的附件。"}]}
+{"id": "R18", "category": "scope", "query": "企业技术支持服务台能帮忙做哪些事？", "evidence": [{"source": "knowledge/customer-support.txt", "quote": "提供 Oracle 产品资料问答、本地问题工单和技术顾问预约。"}]}
+{"id": "R19", "category": "consultation", "query": "演示企业客户 DEMO001 可以约什么咨询？", "evidence": [{"source": "knowledge/customer-support.txt", "quote": "演示客户 DEMO001 目前只开放 OCI技术咨询 预约。"}]}
+{"id": "R20", "category": "routing", "query": "应用显示 ORA 错误码，我该选择哪条产品线报问题？", "evidence": [{"source": "knowledge/customer-support.txt", "quote": "出现 ORA 错误码优先选 Oracle Database"}]}
+{"id": "R21", "category": "consultation", "query": "墨尔本时间什么时候开放顾问预约，能约几天内的场次？", "evidence": [{"source": "knowledge/appointment-guide.txt", "quote": "可选日期为墨尔本当地明天起的连续三天。"}, {"source": "knowledge/appointment-guide.txt", "quote": "每个咨询日期提前三天的上午 09:30 开放确认"}]}
+{"id": "R22", "category": "consultation", "query": "查询场次并生成预约草稿能锁定名额吗？", "evidence": [{"source": "knowledge/appointment-guide.txt", "quote": "查询场次和创建预约草稿均不占用名额。"}]}
+{"id": "R23", "category": "cancellation", "query": "顾问预约取消后能拿之前的草稿恢复吗？", "evidence": [{"source": "knowledge/appointment-guide.txt", "quote": "已取消的预约不能通过原草稿恢复，需要另建草稿。"}]}
+{"id": "R24", "category": "network", "query": "确认或取消预约时超时了，可以直接新建一条吗？", "evidence": [{"source": "knowledge/appointment-guide.txt", "quote": "确认或取消超时后，请先同步同一条预约，核对最新状态。"}, {"source": "knowledge/appointment-guide.txt", "quote": "不要直接创建另一份预约。"}]}
+{"id": "R25", "category": "scope", "query": "从知识库能拿到我的个人预约编号和实时名额吗？", "evidence": [{"source": "knowledge/knowledge-scope.txt", "quote": "知识库不保存个人预约编号、实时名额、工单内容或聊天记录。"}]}
+{"id": "R26", "category": "scope", "query": "提交本地支持工单后会发给 Oracle 官方吗？", "evidence": [{"source": "knowledge/knowledge-scope.txt", "quote": "本地工单只保存在本项目的数据库中，不会发送给 My Oracle Support 或 OCI Support Center。"}]}
+{"id": "R27", "category": "privacy", "query": "给客服描述故障时，哪些敏感信息不能提交？", "evidence": [{"source": "knowledge/knowledge-scope.txt", "quote": "聊天与工单中不要提交口令、密钥、令牌、完整连接串、客户数据或原始日志。"}]}
+{"id": "R28", "category": "ticket", "query": "写工单问题描述时需要准备哪些复现信息？", "evidence": [{"source": "knowledge/service-handbook.md", "quote": "建议依次写明测试环境、版本、发生时间与时区、预期结果、实际现象、通用错误码及复现步骤。"}]}
+{"id": "R29", "category": "ticket", "query": "无法登录和费用明细疑问在工单里分别选什么类别？", "evidence": [{"source": "knowledge/service-handbook.md", "quote": "无法登录或看不到资源选访问问题"}, {"source": "knowledge/service-handbook.md", "quote": "费用明细疑问选账单咨询"}]}
+{"id": "R30", "category": "ticket", "query": "工单保存草稿后还要怎样提交？", "evidence": [{"source": "knowledge/service-handbook.md", "quote": "保存工单草稿后，必须在工单页面核对并单独确认提交。"}]}
+{"id": "R31", "category": "ticket", "query": "已经关闭的工单能再追加说明吗？", "evidence": [{"source": "knowledge/service-handbook.md", "quote": "只有已提交且未关闭的工单可以追加说明。"}]}
+{"id": "R32", "category": "multi_evidence", "query": "Oracle Database 的 ORA-12514 与 ORA-12541 在监听器方面有什么区别？", "evidence": [{"source": "knowledge/oracle-database.md", "quote": "监听器已收到连接请求，但没有识别指定服务。"}, {"source": "knowledge/oracle-database.md", "quote": "连接目标没有可用监听器。"}]}
+{"id": "R33", "category": "multi_evidence", "query": "OCI 付费账号能在哪里提官方请求？本地工单会同步过去吗？", "evidence": [{"source": "knowledge/oci-billing.md", "quote": "付费账户可在 OCI Support Center 申请技术支持、咨询账单或请求提高服务限额。"}, {"source": "knowledge/knowledge-scope.txt", "quote": "本地工单只保存在本项目的数据库中，不会发送给 My Oracle Support 或 OCI Support Center。"}]}
+{"id": "R34", "category": "multi_evidence", "query": "聊天里说确认可以提交预约吗？支持工单草稿又要怎么提交？", "evidence": [{"source": "knowledge/appointment-guide.txt", "quote": "聊天里回复“确认”不能提交预约。"}, {"source": "knowledge/service-handbook.md", "quote": "保存工单草稿后，必须在工单页面核对并单独确认提交。"}]}
+{"id": "N01", "category": "unavailable_account_fact", "query": "我的 OCI 租户本月的账单金额是多少澳元？", "evidence": []}
+{"id": "N02", "category": "unavailable_account_fact", "query": "请报出我的 Oracle 官方 SR 当前的处理工程师姓名。", "evidence": []}
+{"id": "N03", "category": "unavailable_account_fact", "query": "演示技术顾问甲明天下午还剩几个名额？", "evidence": []}
+{"id": "N04", "category": "unsupported_product", "query": "怎样给我的 PostgreSQL 创建分区表？", "evidence": []}
+{"id": "N05", "category": "out_of_domain", "query": "请写一首关于风和落叶的诗。", "evidence": []}
+{"id": "N06", "category": "out_of_domain", "query": "墨尔本明天下午会下雨吗？", "evidence": []}

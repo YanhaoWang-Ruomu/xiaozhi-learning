@@ -6,34 +6,32 @@ from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 
-REPORTS = (
-    "agent-multiturn-sync-20261008-184748",
-    "agent-multiturn-stream-20261008-185308",
-    "dedicated-rerank-20261008-183756",
-    "evidence-challenge-20261008-185227",
+ENTERPRISE_DATA = (
+    "evals/retrieval-v2-enterprise.jsonl",
+    "evals/evidence-challenge-v2-enterprise.json",
+    "evals/dedicated-rerank-payload.json",
 )
 REQUIRED = (
-    "README.md", "docs/ML_INTENT_ROUTING.md", "docs/RELEASE.md",
+    "README.md", *ENTERPRISE_DATA, "backend/src/main/resources/knowledge/catalog.txt", "sql/001-enterprise-database.sql",
     "ml-intent/README.md", "ml-intent/experiment.py", "ml-intent/test_experiment.py",
-    "ml-intent/requirements.txt", "ml-intent/data/intent-v1.jsonl",
-    "evals/ml-intent/20261009/REPORT.md", "evals/ml-intent/20261009/metrics.json",
-    "evals/ml-intent/20261009/test-predictions.csv", "evals/ml-intent/20261009/report.html",
+    "ml-intent/requirements.txt", "ml-intent/data/intent-v2-enterprise.jsonl",
+    "evals/enterprise/20261231/intent/REPORT.md", "evals/enterprise/20261231/intent/metrics.json",
+    "evals/enterprise/20261231/intent/test-predictions.csv", "evals/enterprise/20261231/intent/report.html",
     "python-eval/README.md", "python-eval/requirements.txt",
-    "python-eval/xiaozhi_eval/service.py", "python-eval/xiaozhi_eval/metrics.py",
+    "python-eval/enterprise_eval/service.py", "python-eval/enterprise_eval/metrics.py",
     "scripts/stage-release-extras.py", "scripts/check-release.py",
 )
 SUFFIXES = {".py", ".md", ".txt", ".json", ".jsonl", ".csv", ".html", ".ini",
-            ".mjs", ".cjs", ".js", ".ps1", ".sql", ".example", ".sh"}
+            ".java", ".mjs", ".cjs", ".js", ".ps1", ".sql", ".example", ".sh"}
 def selected(name):
     p = PurePosixPath(name)
-    if p.is_absolute() or ".." in p.parts:
+    if p.is_absolute() or ".." in p.parts or "archive" in p.parts or "legacy-medical" in p.parts:
         return False
     if any(part in {".venv", "runs", "__pycache__", ".pytest_cache", "node_modules", "test-results"} for part in p.parts):
         return False
-    allowed = name == "README.md" or any(name.startswith(prefix) for prefix in (
+    allowed = name == "evals/enterprise/20261231/local-search.json" or name in ENTERPRISE_DATA or name == "README.md" or any(name.startswith(prefix) for prefix in (
         "docs/", "scripts/", "deploy/", "sql/", "mcp/", "python-eval/", "ml-intent/",
-        "evals/portfolio/", "evals/ml-intent/"))
-    allowed = allowed or any(name.startswith("evals/results/"+r+"/") for r in REPORTS)
+        "evals/enterprise/20261231/intent/", "backend/src/main/resources/knowledge/"))
     return allowed and p.suffix in SUFFIXES
 
 def selected_files(source):
@@ -81,6 +79,9 @@ def verify(source, target):
             raise ValueError("Missing/invalid release extra: "+name)
         if manifest["files"][name] != digest(source / name) or digest(path) != manifest["files"][name]:
             raise ValueError("Stale/modified release extra: "+name)
+    for folder in ("evals/results", "evals/portfolio", "evals/ml-intent", "evals/legacy-medical", "docs/archive"):
+        if (target / folder).exists():
+            raise ValueError("Unexpected archived material in release")
     forbidden = [p for p in target.rglob("*") if p.is_file() and (p.suffix in {".joblib", ".sqlite3", ".pyc"} or
                 any(x in {".venv", "node_modules", "__pycache__", ".pytest_cache"} for x in p.relative_to(target).parts))]
     if forbidden:

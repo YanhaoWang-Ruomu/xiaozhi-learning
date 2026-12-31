@@ -1,4 +1,4 @@
-name: Project checks
+name: Enterprise support checks
 
 on:
   push:
@@ -20,8 +20,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      XIAOZHI_TEST_MYSQL_USER: root
-      XIAOZHI_TEST_MYSQL_PASSWORD: ci-test-only
+      ENTERPRISE_TEST_MYSQL_USER: root
+      ENTERPRISE_TEST_MYSQL_PASSWORD: ci-test-only
     services:
       mysql:
         image: mysql:8.4
@@ -55,13 +55,14 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
       - name: Test and package backend (isolated MySQL and Mongo, no cloud keys)
-        run: mvn -B -ntp -f backend/pom.xml -Dxiaozhi.auth.integration=true -Dxiaozhi.mysql.integration=true verify
+        run: mvn -B -ntp -f backend/pom.xml -Denterprise.auth.integration=true -Denterprise.mysql.integration=true verify
       - name: Ensure database and main streaming suites really ran
         run: |
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
           suites = [('security.AccountIsolationTest', 1), ('service.AppointmentMySqlIntegrationTest', 19),
-                    ('controller.ChatControllerStreamTest', 27), ('security.AccountSecurityConfigTest', 2),
+                    ('service.EnterpriseRequestBoundaryTest', 18), ('service.SupportTicketIntegrationTest', 3),
+                    ('service.SupportTicketValidationTest', 10), ('controller.ChatControllerStreamTest', 29), ('security.AccountSecurityConfigTest', 2),
                     ('config.DashScopeNetworkConfigTest', 3), ('config.ModelErrorSummaryTest', 5),
                     ('config.DashScopeIdleTimeoutTest', 1), ('eval.RetrievalEvalTest', 10), ('context.ContextEngineeringTest', 7),
                     ('service.HybridKnowledgeTest', 7), ('observability.TracingTest', 3), ('observability.OtlpExportTest', 4),
@@ -70,7 +71,7 @@ jobs:
                     ('service.StagedAppointmentModelsTest', 19), ('service.AgentAnswerChecksTest', 12),
                     ('service.AgentEvalResponseTest', 6), ('service.VerifiedBookingModelsTest', 30), ('service.CorrectiveKnowledgeServiceTest', 22), ('service.AdaptiveAgentRouterTest', 9), ('service.EvidenceBoundAnswerTest', 10), ('service.DedicatedRerankerTest', 10)]
           for suite, minimum in suites:
-              report = ET.parse(f'backend/target/surefire-reports/TEST-com.ruomu.xiaozhi.{suite}.xml').getroot()
+              report = ET.parse(f'backend/target/surefire-reports/TEST-com.ruomu.enterprisesupport.{suite}.xml').getroot()
               assert int(report.attrib['tests']) >= minimum, f'{suite}: tests missing'
               for key in ('failures', 'errors', 'skipped'):
                   assert int(report.attrib.get(key, 0)) == 0, f'{suite}: {key} must be zero'
@@ -118,7 +119,7 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: xiaozhi-ui
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v5
         with:
@@ -127,20 +128,22 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: xiaozhi-ui/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - run: npm run eval:search
       - run: npm run test:ci
       - name: Install browser for transport and mobile interaction checks
         run: npx playwright install --with-deps chromium
       - name: Check browser recovery and confirmation flows (controlled HTTP backend)
         run: npm run test:browser
-      - name: Record labelled UI demonstration against the controlled fixture
-        run: node scripts/record-demo.mjs test-results/demo
       - name: Audit frontend dependencies (runtime and development)
         run: npm audit --json --audit-level=low > test-results/npm-audit.json
       - name: Test read-only MCP protocol and dependency audit
         working-directory: mcp
-        run: npm ci --ignore-scripts && npm test && npm audit --audit-level=low
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          npm audit --audit-level=low
       - run: npm run build
       - uses: actions/setup-java@v5
         with:
@@ -152,7 +155,7 @@ jobs:
         working-directory: .
         run: |
           mvn -B -ntp -f backend/pom.xml -Prelease-ui -DskipTests clean package
-          python3 scripts/check-release.py --jar backend/target/backend-1.0-SNAPSHOT.jar --dist xiaozhi-ui/dist
+          python3 scripts/check-release.py --jar backend/target/enterprise-support-backend-1.0-SNAPSHOT.jar --dist frontend/dist --demo frontend/dist-demo/oracle-support.html
       - name: Check backup drill JavaScript syntax
         working-directory: .
         run: node --check scripts/backup-restore-probe.mjs
@@ -160,7 +163,7 @@ jobs:
         working-directory: .
         shell: pwsh
         run: |
-          foreach ($file in @('scripts/build-release.ps1', 'deploy/start.ps1', 'scripts/test-backup-restore.ps1', 'scripts/test-ai-retrieval.ps1', 'scripts/test-mysql.ps1', 'scripts/test-corrective-rag.ps1', 'scripts/test-dedicated-rerank.ps1')) {
+          foreach ($file in @('scripts/build-release.ps1', 'deploy/start.ps1', 'scripts/test-backup-restore.ps1', 'scripts/test-ai-retrieval.ps1', 'scripts/test-ai-engineering.ps1', 'scripts/test-mysql.ps1', 'scripts/test-corrective-rag.ps1', 'scripts/test-dedicated-rerank.ps1')) {
             $tokens = $null
             $parseErrors = $null
             [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD $file), [ref]$tokens, [ref]$parseErrors) | Out-Null
@@ -170,7 +173,7 @@ jobs:
         if: always()
         with:
           name: frontend-test-reports
-          path: xiaozhi-ui/test-results/
+          path: frontend/test-results/
           if-no-files-found: warn
           retention-days: 7
   python-evaluation:
@@ -201,9 +204,9 @@ jobs:
       - name: Test task lifecycle, queue, idempotency and report definitions
         run: python -m pytest -q --junitxml=test-results/pytest.xml
       - name: Require all Python suites to execute without skips
-        run: python -c "import xml.etree.ElementTree as e; r=e.parse('test-results/pytest.xml').getroot(); s=list(r.iter('testsuite')); assert sum(int(x.get('tests',0)) for x in s)>=16; assert all(int(x.get(k,0))==0 for x in s for k in ('failures','errors','skipped'))"
-      - name: Recompute recorded project metrics without model or database calls
-        run: python -m xiaozhi_eval.metrics --output test-results/metrics
+        run: python -c "import xml.etree.ElementTree as e; r=e.parse('test-results/pytest.xml').getroot(); s=list(r.iter('testsuite')); assert sum(int(x.get('tests',0)) for x in s)>=18; assert all(int(x.get(k,0))==0 for x in s for k in ('failures','errors','skipped'))"
+      - name: Verify enterprise test predictions and source quotations without model calls
+        run: python -m enterprise_eval.metrics --output test-results/metrics
       - name: Check the actual local HTTP API and asynchronous evaluation process
         run: python smoke.py test-results/http
       - uses: actions/upload-artifact@v6
