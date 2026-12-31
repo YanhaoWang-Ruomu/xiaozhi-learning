@@ -33,6 +33,17 @@ class ReleaseExtrasTest(unittest.TestCase):
         self.assertFalse((self.target / "ml-intent" / ".venv").exists())
         self.assertEqual(module.verify(self.source, self.target), count)
 
+    def test_archived_runs_are_not_enterprise_release_evidence(self):
+        self.assertFalse(module.selected("docs/archive/previous/README.md"))
+        for folder in ("results", "portfolio", "ml-intent", "legacy-medical"):
+            self.assertFalse(module.selected("evals/" + folder + "/archive.json"))
+        module.stage(self.source, self.target)
+        archive = self.target / "evals" / "results"
+        archive.mkdir()
+        (archive / "previous.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "Unexpected archived material"):
+            module.verify(self.source, self.target)
+
     def test_missing_module_file_is_rejected(self):
         module.stage(self.source, self.target)
         (self.target / "ml-intent" / "experiment.py").unlink()
@@ -40,7 +51,7 @@ class ReleaseExtrasTest(unittest.TestCase):
 
     def test_stale_report_is_rejected(self):
         module.stage(self.source, self.target)
-        (self.target / "evals/ml-intent/20261009/report.html").write_text("old")
+        (self.target / "evals/enterprise/20261231/intent/report.html").write_text("old")
         with self.assertRaisesRegex(ValueError, "Stale/modified"): module.verify(self.source, self.target)
 
     def test_source_manifest_cannot_silently_omit_new_module(self):

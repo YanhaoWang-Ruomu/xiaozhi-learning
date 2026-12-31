@@ -7,7 +7,7 @@ import uuid
 import pytest
 from fastapi.testclient import TestClient
 
-from xiaozhi_eval.service import InstanceLock, Store, create_app
+from enterprise_eval.service import InstanceLock, Store, create_app
 
 TOKEN = "test-only-token-with-32-characters"
 HEADERS = {"Authorization": "Bearer " + TOKEN}

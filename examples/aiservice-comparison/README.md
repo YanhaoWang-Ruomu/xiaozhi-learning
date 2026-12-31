@@ -9,10 +9,10 @@
 打开 IDEA 的 PowerShell 终端：
 
 ```powershell
-cd F:\xiaozhi-learning\examples\aiservice-comparison
-$env:JAVA_HOME = 'F:\xiaozhi-medical\tools\jdk\jdk-17.0.20.1+1'
-& 'F:\xiaozhi-medical\tools\maven\apache-maven-3.9.11\bin\mvn.cmd' test
-& 'F:\xiaozhi-medical\tools\maven\apache-maven-3.9.11\bin\mvn.cmd' spring-boot:run
+cd F:\oracle-ecosystem-support-ai\examples\aiservice-comparison
+$env:JAVA_HOME = 'F:\oracle-ecosystem-support-ai\tools\jdk\jdk-17.0.20.1+1'
+& 'F:\oracle-ecosystem-support-ai\tools\maven\apache-maven-3.9.11\bin\mvn.cmd' test
+& 'F:\oracle-ecosystem-support-ai\tools\maven\apache-maven-3.9.11\bin\mvn.cmd' spring-boot:run
 ```
 
 第一条 Maven 命令验证五项测试；第二条运行命令行演示。末尾应出现 AISERVICE_COMPARISON_OK，随后退出码为0。这里运行结束是正常行为：示例没有Web服务器，不占用8081或5173端口。

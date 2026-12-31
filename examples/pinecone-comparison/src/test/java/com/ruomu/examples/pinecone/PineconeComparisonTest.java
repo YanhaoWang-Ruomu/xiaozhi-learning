@@ -24,7 +24,7 @@ class PineconeComparisonTest {
     private static final String NS="lab-only-v1", REV="fixture-v1", INDEX="offline-fixture-index";
     private final Map<String,KnowledgeContract.Chunk> manifest = Map.of(
         "chunk-0",new KnowledgeContract.Chunk(0,"knowledge/appointment-guide.txt","DEMO requires manual confirmation"),
-        "chunk-1",new KnowledgeContract.Chunk(1,"knowledge/hospital-info.txt","DEMO hospital is fictional"));
+        "chunk-1",new KnowledgeContract.Chunk(1,"knowledge/customer-support.txt","DEMO customer is fictional"));
     private Index index;
     private MockedConstruction<Pinecone> clients;
     private PineconeEmbeddingStore store;

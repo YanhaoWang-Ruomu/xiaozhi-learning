@@ -13,7 +13,7 @@ foreach ($name in $names) { $saved[$name] = [Environment]::GetEnvironmentVariabl
 Push-Location $root
 try {
     $env:JAVA_HOME = $JavaHome
-    & $MavenCommand -B -ntp -f backend/pom.xml '-Dtest=DedicatedRerankerTest,AdaptiveAgentRouterTest,EvidenceBoundAnswerTest' test
+    & $MavenCommand -B -ntp -f backend/pom.xml '-Dtest=RetrievalEvalTest,DedicatedRerankerTest,AdaptiveAgentRouterTest,EvidenceBoundAnswerTest' test
     if ($LASTEXITCODE -ne 0) { throw 'Offline tests failed; no cloud calls made.' }
     if (!$Live) { Write-Output 'DEDICATED_OFFLINE_OK: deterministic contracts only.'; return }
     foreach ($name in $names) {
@@ -26,8 +26,9 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Classpath build failed.' }
     $cp = (Join-Path $root 'backend/target/test-classes') + ';' + (Join-Path $root 'backend/target/classes') + ';' +
         (Get-Content (Join-Path $root 'backend/target/dedicated-classpath.txt') -Raw -Encoding UTF8).Trim()
-    $output = Join-Path $root ('evals/results/dedicated-rerank-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
-    & (Join-Path $JavaHome 'bin/java.exe') '-Dfile.encoding=UTF-8' -cp $cp com.ruomu.xiaozhi.service.DedicatedRerankEval (Join-Path $root 'evals/retrieval-v1.jsonl') $output
+    New-Item -ItemType Directory -Force -Path (Join-Path $root 'evals/enterprise') | Out-Null
+    $output = Join-Path $root ('evals/enterprise/dedicated-rerank-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+    & (Join-Path $JavaHome 'bin/java.exe') '-Dfile.encoding=UTF-8' -cp $cp com.ruomu.enterprisesupport.service.DedicatedRerankEval (Join-Path $root 'evals/retrieval-v2-enterprise.jsonl') $output
     if ($LASTEXITCODE -ne 0) { throw "Evaluation failed or incomplete; preserve report: $output" }
     Write-Output "DEDICATED_LIVE_COMPLETE: inspect evidence and regression differences in $output"
 } finally {

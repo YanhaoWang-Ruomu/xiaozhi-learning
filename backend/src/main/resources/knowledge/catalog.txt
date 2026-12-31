@@ -1,8 +1,10 @@
-# 每行一个 knowledge 目录内的文件名。
-# TXT 和 MD 使用 UTF-8 编码；PDF 必须具有文本层。
-# 未列入清单的文件不会加载。
-
-hospital-info.txt
+# Oracle ecosystem support guides and local demonstration workflows.
 appointment-guide.txt
+customer-support.txt
+fusion.md
 knowledge-scope.txt
-visit-handbook.pdf
+mysql.md
+oci-access.md
+oci-billing.md
+oracle-database.md
+service-handbook.md

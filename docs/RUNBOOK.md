@@ -1,91 +1,55 @@
-# 小智项目：当前启动、关闭与排查
+# 运行手册
 
-适用：Windows本机、单实例学习演示。开发仓库F:\xiaozhi-learning。发布包见[RELEASE.md](RELEASE.md)。
+仅体验产品请先看[单文件版](../frontend/README.md)。以下步骤用于本地开发或实训服务器，在仓库根目录执行。课程系统不连接企业真实账号。
 
-## 开发模式启动顺序
+## 准备环境
 
-### 1. 确认数据库
+- Java 17 JDK、Maven 3.9、Node.js 24、MySQL 8.4、MongoDB 7 或 8。使用独立的空数据库，禁止直接在旧版业务库运行 SQL。
+- 由数据库管理员按文件名顺序运行 [sql/](../sql/) 下的 001–007，数据库固定为 `enterprise_support`。为独立的应用账号 `enterprise_app` 配置该库的 SELECT、INSERT、UPDATE、DELETE 权限。应用启动时校验初始化标记并补齐排班，默认不会导入旧数据。MySQL 默认要求 TLS。
+- MongoDB 默认地址 `mongodb://127.0.0.1:27017/enterprise_support`；可通过 `SPRING_DATA_MONGODB_URI` 指定本次实训的独立实例。账号需可创建集合、索引和读写业务文档。
+- 通过运行环境设置 `MYSQL_PASSWORD`、`DASHSCOPE_API_KEY`。其他变量：`MYSQL_USERNAME`、`SPRING_DATASOURCE_URL`、`PINECONE_API_KEY`、`PINECONE_INDEX_HOST`。不要将密钥写入版本库或命令行。Qwen 和向量检索需各自的有效服务权限，模型请求可能产生费用。
 
-MySQL84通常开机自动运行。查询服务：
+## 构建与启动
 
-~~~powershell
-Get-Service MySQL84
-~~~
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run build
+npm --prefix frontend run build:demo
+mvn -B -ntp -f backend/pom.xml -Prelease-ui clean package
+java -jar backend/target/enterprise-support-backend-1.0-SNAPSHOT.jar --server.address=127.0.0.1
+```
 
-若确实Stopped，用管理员PowerShell运行Start-Service MySQL84。关闭mysql客户端窗口不会停止MySQL服务。连接业务库的命令（密码按提示输入）：
+打开 [本地工作台](http://127.0.0.1:8081)，注册测试账号并登录。开发时可另开终端运行 `npm --prefix frontend run dev`，端口 5173 的 /api 请求将代理到 8081。以 HTTPS 方式部署时设置 `APP_COOKIE_SECURE=true`。发布包中的 Windows 启动脚本使用包内配置并绑定回环地址。
 
-~~~powershell
-& 'C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe' --host=127.0.0.1 --port=3306 --user=xiaozhi_app -p --default-character-set=utf8mb4 xiaozhi_learning
-~~~
+## 同步云知识库（按需）
 
-MongoDB未运行时，在另一个窗口启动原数据目录，不要创建新空目录代替旧库：
+浏览器指南和单文件演示不依赖此步骤。服务端向量检索使用 text-embedding-v3 与独立的 1024 维 Pinecone 索引；填写索引 Host 及密钥。先检查 [知识清单](../backend/src/main/resources/knowledge/catalog.txt) 的内容是否适合发送至供应商。仅由管理者停服后运行一次：
 
-~~~powershell
-& 'F:\xiaozhi-medical\tools\mongodb\mongodb-win32-x86_64-windows-8.0.6\bin\mongod.exe' --dbpath 'F:\xiaozhi-learning-data\mongodb' --bind_ip 127.0.0.1 --port 27017
-~~~
+```sh
+java -jar backend/target/enterprise-support-backend-1.0-SNAPSHOT.jar --spring.main.web-application-type=none --enterprise.knowledge.sync-once=true
+```
 
-确认监听（只代表端口可连接，不证明数据完整）：
+命令在初始化依赖后同步，完成后退出。相同版本复用已有向量。`INDEXING` 表示索引尚未最终可读，等待后用已登录的 `GET /api/knowledge/pinecone/status` 核对。普通注册用户没有 HTTP 同步权限。修改指南后要重新构建前端、演示文件与 JAR，并同步新版本。没有有效云凭据时请使用离线版。
 
-~~~powershell
-Test-NetConnection 127.0.0.1 -Port 3306
-Test-NetConnection 127.0.0.1 -Port 27017
-~~~
+## 验证与恢复
 
-### 2. 确认环境变量
+```sh
+npm --prefix frontend run eval:search
+npm --prefix frontend run test:ci
+npx --prefix frontend playwright install chromium
+npm --prefix frontend run test:browser
+npm --prefix mcp ci --ignore-scripts
+npm --prefix mcp test
+python scripts/check-release.py --jar backend/target/enterprise-support-backend-1.0-SNAPSHOT.jar --dist frontend/dist --demo frontend/dist-demo/oracle-support.html
+```
 
-后端需要DASHSCOPE_API_KEY、MYSQL_PASSWORD；知识检索需要PINECONE_API_KEY、PINECONE_INDEX_HOST。MYSQL_USERNAME默认xiaozhi_app。不显示内容的检查：
+后端数据库测试需单独的临时 MySQL 端口 13307、MongoDB 端口 27017，以及 `ENTERPRISE_TEST_MYSQL_USER`、`ENTERPRISE_TEST_MYSQL_PASSWORD`。仅对隔离的测试实例授予创建和删除测试库的权限。具体配置参见 [CI](../.github/workflows/ci.yml)。
 
-~~~powershell
-'DASHSCOPE_API_KEY','PINECONE_API_KEY','PINECONE_INDEX_HOST','MYSQL_PASSWORD' | ForEach-Object {
-    [PSCustomObject]@{Name=$_;Configured=-not [string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($_,'User'))}
-}
-~~~
+```sh
+mvn -B -ntp -f backend/pom.xml -Denterprise.auth.integration=true -Denterprise.mysql.integration=true -Prelease-ui clean verify
+```
 
-该检查仅看Windows用户变量，不等于IDEA进程配置。修改Windows变量后重开IDEA；仅配在IDEA运行配置中的变量不会自动用于独立发布包。发布启动脚本可交互读取MySQL密码。
-
-### 3. 启动后端与前端
-
-IDEA运行backend/src/main/java/com/ruomu/xiaozhi/XiaozhiApplication.java，确认Tomcat8081、MYSQL_CONNECTION_OK、MYSQL_APPOINTMENT_STORAGE_READY。正常启动不要带--spring.main.web-application-type=none或--xiaozhi.appointment.import-from-mongo=true。
-
-前端在新PowerShell启动：
-
-~~~powershell
-cd F:\xiaozhi-learning\xiaozhi-ui
-& 'F:\Node.js\npm.cmd' run dev
-~~~
-
-打开 http://127.0.0.1:5173/ ，注册/登录后操作。首次安装或package-lock变化时先npm ci。发布包不需要这一步，而是直接打开8081根页面。
-
-## 当前行为
-
-- 服务端MongoDB保存完整历史，模型记忆窗口最多20条；它们不是同一用途。重新登录后通过会话列表找回账号自己的历史。
-- 新会话不删除旧数据。退出清空页面并销毁登录会话，但已接受的后台模型调用可能继续。
-- 创建草稿不占号；人工最终确认后占用号源；取消已确认演示预约释放号源并保留记录。
-- 草稿取消后不可恢复；已确认预约取消后需要另建草稿，不复用旧幂等请求键。
-- 预约按上海时区及演示规则开放；以页面实时排班/余量为准，不使用旧截图日期。
-- 停止接收不是云端生成、工具或计费取消。中断后同步历史与草稿，避免不明结果下重复提交。
-- 所有业务API要求登录，写请求要求CSRF；旧/demo.html和GET /api/chat已禁用。
-- Pinecone同步限ADMIN，当前注册入口只创建USER。不要使用旧手册中的匿名同步命令，也不要为了同步关闭权限。
-
-## 关闭
-
-等待聊天和预约结束，核对草稿/历史；保存代码；停止IDEA后端，前端窗口Ctrl+C。发布模式在start.ps1窗口Ctrl+C并等待关闭日志。最后才在手动Mongo窗口Ctrl+C。MySQL服务可以保持运行；不删除数据库目录。
-
-Git只保存已提交文件，双库备份另见[BACKUP_RESTORE.md](BACKUP_RESTORE.md)。
-
-## 常见问题
-
-| 现象 | 检查 |
-|---|---|
-| 四个奇怪红色文件/标签 | 本轮发现的Git输出已移到项目外备份；关闭旧标签或刷新IDEA项目树，它们不是Java编译错误 |
-| 端口占用 | 核对已有IDEA/发布实例，不终止未知PID |
-| MySQL连接失败 | MySQL84服务、用户名、MYSQL_PASSWORD、连接地址与TLS配置 |
-| Mongo连接失败 | 原数据库目录、27017进程、URI是否一致 |
-| 未迁移/表不存在 | 核对现有库和SQL迁移记录，不自动删表、重建或重复导入 |
-| 401/403 | 先区分应用登录/CSRF与云服务错误；重新登录获取新CSRF，不关闭安全过滤器 |
-| 409/429 | 当前会话或全局并发占用，等待后台终态 |
-| 模型慢或ApiException | 记录callId、耗时和安全错误字段，见MODEL_DIAGNOSTICS.md；不粘贴完整凭据 |
-| 页面旧/空白 | 开发访问5173；发布访问JAR根页面；确认使用新包并刷新 |
-| 登录后历史不同 | 核对账号、数据库和站点来源；旧浏览器密钥不跨端口自动转移 |
-
-更多依据：[CI_TESTING.md](CI_TESTING.md)、[ACCOUNT_AUTH.md](ACCOUNT_AUTH.md)、[BROWSER_ACCEPTANCE.md](BROWSER_ACCEPTANCE.md)。旧ACCEPTANCE.md保留历史阶段记录，不作为当前启动指南。
+- 浏览器未收到工单写入回包时，先核对当前账号记录，重试保持同一个请求编号。预约操作未核实时，先同步相应会话的草稿和状态，再解除锁定。聊天中断不自动重发消息。
+- 上线前备份两个数据存储，记录配置、知识库版本及应用提交。若升级失败，停服并回到前一版应用与其对应的数据库快照，先验证账号隔离、工单时间线和咨询名额，再开放访问。历史数据不直接导入本版。
+- MCP 使用 `ENTERPRISE_MCP_URL` 指向本机、`ENTERPRISE_MCP_USERNAME` 和 `ENTERPRISE_MCP_PASSWORD` 登录演示账号；运行 `node mcp/server.mjs`，只开放查知识和查场次两个工具。
+- Python 模块参见 [离线评测任务](../python-eval/README.md) 与 [意图分类实验](../ml-intent/README.md)。

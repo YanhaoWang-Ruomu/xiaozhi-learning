@@ -1,0 +1,634 @@
+{
+  "mode": "LOCAL_EXTRACTIVE_SEARCH",
+  "scope": "Fixed authored regression cases used during development. No independent hold-out, live account, model or vector service. Measures local retrieval and excerpt selection only.",
+  "dataset": "evals/retrieval-v2-enterprise.jsonl",
+  "datasetSha256": "90f620e00199d5e98b6afe24afc38a4a8f25e410782714156a949adc211509b9",
+  "guidesSha256": "b1005d43629e2929f3680fcea068ac3458a6278c77cdff53bca094f4f4ee0e6c",
+  "engineSha256": "255ba5f65a22373af7e47c21db923a77525f4a10b32903a2e811363e830f716b",
+  "documents": 9,
+  "articles": 31,
+  "articlesWithReferenceEvidence": 31,
+  "positiveCases": 34,
+  "negativeCases": 6,
+  "evidenceAt3": 41,
+  "expectedQuotes": 41,
+  "returnedQuotes": 41,
+  "negativeFalseAccepts": 0,
+  "passed": 40,
+  "cases": 40,
+  "trials": [
+    {
+      "id": "R01",
+      "top3": [
+        "oci-access.md#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "oci-access.md#0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R02",
+      "top3": [
+        "oci-access.md#1",
+        "oci-access.md#2",
+        "oci-access.md#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "oci-access.md#1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R03",
+      "top3": [
+        "oci-access.md#2",
+        "customer-support.txt#2",
+        "oci-access.md#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "oci-access.md#2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R04",
+      "top3": [
+        "oci-access.md#3",
+        "oci-billing.md#2"
+      ],
+      "evidenceRanksAt3": [
+        1,
+        1
+      ],
+      "expectedQuotes": 2,
+      "returnedQuotes": 2,
+      "citations": [
+        "oci-access.md#3"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R05",
+      "top3": [
+        "oci-billing.md#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "oci-billing.md#0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R06",
+      "top3": [
+        "oci-billing.md#1",
+        "oci-billing.md#0",
+        "oci-access.md#2"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "oci-billing.md#1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R07",
+      "top3": [
+        "oci-billing.md#2",
+        "oci-access.md#0",
+        "oci-access.md#3"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "oci-billing.md#2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R08",
+      "top3": [
+        "oci-billing.md#3",
+        "customer-support.txt#0",
+        "knowledge-scope.txt#1"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "oci-billing.md#3"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R09",
+      "top3": [
+        "oracle-database.md#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "oracle-database.md#0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R10",
+      "top3": [
+        "oracle-database.md#1"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "oracle-database.md#1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R11",
+      "top3": [
+        "oracle-database.md#2"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "oracle-database.md#2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R12",
+      "top3": [
+        "mysql.md#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "mysql.md#0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R13",
+      "top3": [
+        "mysql.md#1"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "mysql.md#1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R14",
+      "top3": [
+        "mysql.md#2"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "mysql.md#2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R15",
+      "top3": [
+        "fusion.md#0",
+        "customer-support.txt#2"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "fusion.md#0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R16",
+      "top3": [
+        "fusion.md#1",
+        "fusion.md#2",
+        "customer-support.txt#2"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "fusion.md#1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R17",
+      "top3": [
+        "fusion.md#2",
+        "fusion.md#1"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "fusion.md#2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R18",
+      "top3": [
+        "customer-support.txt#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "customer-support.txt#0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R19",
+      "top3": [
+        "customer-support.txt#1",
+        "customer-support.txt#0",
+        "appointment-guide.txt#1"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "customer-support.txt#1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R20",
+      "top3": [
+        "customer-support.txt#2",
+        "service-handbook.md#0",
+        "oci-access.md#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "customer-support.txt#2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R21",
+      "top3": [
+        "appointment-guide.txt#0",
+        "appointment-guide.txt#1",
+        "customer-support.txt#1"
+      ],
+      "evidenceRanksAt3": [
+        1,
+        1
+      ],
+      "expectedQuotes": 2,
+      "returnedQuotes": 2,
+      "citations": [
+        "appointment-guide.txt#0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R22",
+      "top3": [
+        "appointment-guide.txt#1",
+        "appointment-guide.txt#2",
+        "appointment-guide.txt#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "appointment-guide.txt#1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R23",
+      "top3": [
+        "appointment-guide.txt#2",
+        "appointment-guide.txt#1",
+        "appointment-guide.txt#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "appointment-guide.txt#2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R24",
+      "top3": [
+        "appointment-guide.txt#3",
+        "appointment-guide.txt#2"
+      ],
+      "evidenceRanksAt3": [
+        1,
+        1
+      ],
+      "expectedQuotes": 2,
+      "returnedQuotes": 2,
+      "citations": [
+        "appointment-guide.txt#3"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R25",
+      "top3": [
+        "knowledge-scope.txt#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "knowledge-scope.txt#0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R26",
+      "top3": [
+        "knowledge-scope.txt#1",
+        "service-handbook.md#2",
+        "oci-billing.md#2"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "knowledge-scope.txt#1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R27",
+      "top3": [
+        "knowledge-scope.txt#2",
+        "appointment-guide.txt#1"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "knowledge-scope.txt#2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R28",
+      "top3": [
+        "service-handbook.md#0",
+        "service-handbook.md#1",
+        "knowledge-scope.txt#2"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "service-handbook.md#0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R29",
+      "top3": [
+        "service-handbook.md#1"
+      ],
+      "evidenceRanksAt3": [
+        1,
+        1
+      ],
+      "expectedQuotes": 2,
+      "returnedQuotes": 2,
+      "citations": [
+        "service-handbook.md#1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R30",
+      "top3": [
+        "service-handbook.md#2",
+        "knowledge-scope.txt#1",
+        "knowledge-scope.txt#0"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "service-handbook.md#2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R31",
+      "top3": [
+        "service-handbook.md#3",
+        "service-handbook.md#2"
+      ],
+      "evidenceRanksAt3": [
+        1
+      ],
+      "expectedQuotes": 1,
+      "returnedQuotes": 1,
+      "citations": [
+        "service-handbook.md#3"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R32",
+      "top3": [
+        "oracle-database.md#1",
+        "oracle-database.md#2"
+      ],
+      "evidenceRanksAt3": [
+        1,
+        2
+      ],
+      "expectedQuotes": 2,
+      "returnedQuotes": 2,
+      "citations": [
+        "oracle-database.md#1",
+        "oracle-database.md#2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R33",
+      "top3": [
+        "oci-billing.md#2",
+        "knowledge-scope.txt#1",
+        "oci-billing.md#3"
+      ],
+      "evidenceRanksAt3": [
+        1,
+        2
+      ],
+      "expectedQuotes": 2,
+      "returnedQuotes": 2,
+      "citations": [
+        "oci-billing.md#2",
+        "knowledge-scope.txt#1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "R34",
+      "top3": [
+        "appointment-guide.txt#1",
+        "service-handbook.md#2",
+        "appointment-guide.txt#2"
+      ],
+      "evidenceRanksAt3": [
+        1,
+        2
+      ],
+      "expectedQuotes": 2,
+      "returnedQuotes": 2,
+      "citations": [
+        "appointment-guide.txt#1",
+        "service-handbook.md#2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "N01",
+      "top3": [],
+      "evidenceRanksAt3": [],
+      "expectedQuotes": 0,
+      "returnedQuotes": 0,
+      "citations": [],
+      "passed": true
+    },
+    {
+      "id": "N02",
+      "top3": [],
+      "evidenceRanksAt3": [],
+      "expectedQuotes": 0,
+      "returnedQuotes": 0,
+      "citations": [],
+      "passed": true
+    },
+    {
+      "id": "N03",
+      "top3": [],
+      "evidenceRanksAt3": [],
+      "expectedQuotes": 0,
+      "returnedQuotes": 0,
+      "citations": [],
+      "passed": true
+    },
+    {
+      "id": "N04",
+      "top3": [],
+      "evidenceRanksAt3": [],
+      "expectedQuotes": 0,
+      "returnedQuotes": 0,
+      "citations": [],
+      "passed": true
+    },
+    {
+      "id": "N05",
+      "top3": [],
+      "evidenceRanksAt3": [],
+      "expectedQuotes": 0,
+      "returnedQuotes": 0,
+      "citations": [],
+      "passed": true
+    },
+    {
+      "id": "N06",
+      "top3": [],
+      "evidenceRanksAt3": [],
+      "expectedQuotes": 0,
+      "returnedQuotes": 0,
+      "citations": [],
+      "passed": true
+    }
+  ]
+}

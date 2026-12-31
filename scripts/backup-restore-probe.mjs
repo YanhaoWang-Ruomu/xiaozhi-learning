@@ -5,7 +5,7 @@ const [mode, portText, fixturePath]=process.argv.slice(2);
 const port=Number(portText);
 assert.ok([18081,18082].includes(port),'Only isolated app ports allowed');
 const base='http://127.0.0.1:'+port;
-const sessionPath='/api/appointment/sessions?hospitalId=DEMO001&department='+encodeURIComponent('内科');
+const sessionPath='/api/appointment/sessions?customerId=DEMO001&service='+encodeURIComponent('OCI技术咨询');
 function client(){
  let cookie='';
  async function call(path,body,status=200){
@@ -32,10 +32,20 @@ if(mode==='seed'){
  const conversation=await a('/api/conversations',{},200);
  const conversationId=conversation.conversationId;
  const secondConversation=await b('/api/conversations',{},200);
+ const ticketDraft={requestId:randomUUID(),product:'OCI',category:'ACCESS',impact:'MEDIUM',
+  title:'测试环境访问超时',description:'隔离演练：核对租户和区域后的脱敏描述'};
+ const ticket=await a('/api/support-tickets',ticketDraft);
+ const ticketPath='/api/support-tickets/'+ticket.ticketId;
+ assert.equal(ticket.status,'DRAFT');
+ await a(ticketPath+'/submit',{confirmed:true});
+ const followup={requestId:randomUUID(),message:'确认仅影响演示环境',confirmed:true};
+ const submitted=await a(ticketPath+'/followups',followup);
+ assert.equal(submitted.status,'SUBMITTED');
+ assert.equal(submitted.timeline[2].message,followup.message);
  const sessions=await a(sessionPath);
  const selected=sessions.sessions.find(s=>s.bookable&&s.referenceRemaining>=3);
  assert.ok(selected,'No suitable available test session');
- const draftBody={hospitalId:'DEMO001',department:'内科',visitDate:selected.visitDate,sessionId:selected.sessionId};
+ const draftBody={customerId:'DEMO001',service:'OCI技术咨询',appointmentDate:selected.appointmentDate,sessionId:selected.sessionId};
  const create=()=>a('/api/appointments/drafts?conversationId='+conversationId,draftBody,201);
  const pending=await create(),active=await create(),cancelled=await create();
  const activeAppointment=await a('/api/appointments/drafts/'+active.draftId+'/confirm',{});
@@ -44,7 +54,7 @@ if(mode==='seed'){
  const current=(await a(sessionPath)).sessions.find(s=>s.sessionId===selected.sessionId);
  assert.equal(current.sessionRemaining,selected.sessionRemaining-1);
  const fixture={first,second,userId:account.userId,conversationId,secondConversationId:secondConversation.conversationId,
-  selected,pending:pending.draftId,active:active.draftId,cancelled:cancelled.draftId,
+  ticketDraft,submitted,followup,selected,pending:pending.draftId,active:active.draftId,cancelled:cancelled.draftId,
   activeAppointment:activeAppointment.appointmentId,cancelledAppointment:cancelledAppointment.appointmentId,
   cancelledAt:cancelledResult.cancelledAt,expectedRemaining:current.sessionRemaining};
  assert.ok(fixture.userId);
@@ -60,6 +70,11 @@ if(mode==='seed'){
  assert.equal(history.messages[1].content,'备份演练固定回复，不调用模型。');
  assert.equal(history.messages[1].sources[0].source,'knowledge/backup-fixture.txt');assert.equal(history.processing,false);
  log('Restored conversation, Chinese history and source metadata');
+ const ticketPath='/api/support-tickets/'+f.submitted.ticketId;
+ assert.deepEqual(await a(ticketPath),f.submitted);
+ assert.equal((await a('/api/support-tickets',f.ticketDraft)).ticketId,f.submitted.ticketId);
+ assert.deepEqual(await a(ticketPath+'/followups',f.followup),f.submitted);
+ log('Restored submitted ticket, timeline and replay protection for request IDs');
  for(const [id,state]of [[f.pending,'PENDING_CONFIRMATION'],[f.active,'CONFIRMED'],[f.cancelled,'APPOINTMENT_CANCELLED']]){
   assert.equal((await a('/api/appointments/drafts/'+id)).status,state);
  }
@@ -71,6 +86,8 @@ if(mode==='seed'){
  await b('/api/auth/login',f.second);
  assert.ok((await b('/api/conversations')).items.every(x=>x.conversationId!==f.conversationId));
  await b('/api/conversations/'+f.conversationId+'/messages',undefined,404);
+ await b(ticketPath,undefined,404);
+ await b(ticketPath+'/close',{confirmed:true},404);
  await b('/api/appointments/drafts/'+f.active,undefined,404);
  await b('/api/appointments/'+f.activeAppointment,undefined,404);
  log('Restored ownership rejects another account');
@@ -83,5 +100,7 @@ if(mode==='seed'){
  assert.equal(again.cancelledAt,cancel.cancelledAt);
  assert.equal((await selected()).sessionRemaining,f.expectedRemaining);
  log('Restored active appointment cancels idempotently and releases one slot');
- console.log('RESTORED_BUSINESS_OK checks=6');
+ assert.equal((await a(ticketPath+'/close',{confirmed:true})).status,'CLOSED');
+ log('Original owner can close the restored ticket');
+ console.log('RESTORED_BUSINESS_OK checks=8');
 }else throw Error('Unknown mode');

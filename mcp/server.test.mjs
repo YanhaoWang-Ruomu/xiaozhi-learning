@@ -23,15 +23,32 @@ test('real stdio handshake, tool schema, account session and no mutation tools',
   })
   await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve))
   const client=new Client({name:'contract-test',version:'1'})
-  const transport=new StdioClientTransport({command:process.execPath,args:['server.mjs'],env:{...process.env,XIAOZHI_MCP_URL:`http://127.0.0.1:${app.address().port}`,XIAOZHI_MCP_USERNAME:'test_user',XIAOZHI_MCP_PASSWORD:'test_password_only'}})
+  const transport=new StdioClientTransport({command:process.execPath,args:['server.mjs'],env:{...process.env,ENTERPRISE_MCP_URL:`http://127.0.0.1:${app.address().port}`,ENTERPRISE_MCP_USERNAME:'test_user',ENTERPRISE_MCP_PASSWORD:'test_password_only'}})
   try {
     await client.connect(transport)
     const list=await client.listTools();assert.deepEqual(list.tools.map(t=>t.name).sort(),['query_appointment_sessions','search_knowledge'])
     assert.ok(list.tools.every(t=>t.annotations.readOnlyHint && !t.annotations.destructiveHint))
-    const a=await client.callTool({name:'search_knowledge',arguments:{query:'轮椅'}});assert.ok(!a.isError)
-    const b=await client.callTool({name:'query_appointment_sessions',arguments:{hospitalId:'DEMO001',department:'内科'}});assert.ok(!b.isError)
+    const a=await client.callTool({name:'search_knowledge',arguments:{query:'OCI 成本分析如何按服务分组？'}});assert.ok(!a.isError)
+    const b=await client.callTool({name:'query_appointment_sessions',arguments:{customerId:'DEMO001',service:'OCI技术咨询'}});assert.ok(!b.isError)
     const bad=await client.callTool({name:'search_knowledge',arguments:{query:''}});assert.ok(bad.isError)
     assert.equal(reads.length,2)
+    const [knowledge, sessions]=reads.map(path=>new URL(path,'http://localhost'))
+    assert.equal(knowledge.pathname,'/api/knowledge/compare')
+    assert.deepEqual(Object.fromEntries(knowledge.searchParams),{query:'OCI 成本分析如何按服务分组？',mode:'hybrid'})
+    assert.equal(sessions.pathname,'/api/appointment/sessions')
+    assert.deepEqual(Object.fromEntries(sessions.searchParams),{customerId:'DEMO001',service:'OCI技术咨询'})
     assert.ok((await client.callTool({name:'confirm_appointment',arguments:{}})).isError)
   } finally { await client.close(); await transport.close(); await new Promise(resolve=>app.close(resolve)) }
+})
+
+test('expired session retries a read once and never loops on persistent 401', async () => {
+  const api = new Backend({username:'test_user',password:'test_password_only'})
+  let logins=0,reads=0
+  api.login=async()=>{logins++}
+  api.request=async()=>{if(++reads!==2) throw Object.assign(new Error('expired'),{status:401});return 'ok'}
+  assert.equal(await api.search('OCI'),'ok')
+  assert.equal(logins,2)
+  await assert.rejects(api.search('OCI'),/expired/)
+  assert.equal(logins,3)
+  assert.equal(reads,4)
 })

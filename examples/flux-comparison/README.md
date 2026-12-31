@@ -1,6 +1,6 @@
 # Flux 与 SseEmitter 流式输出对照
 
-这是路线图第 10 项的第三个独立示例。目录：`F:\xiaozhi-learning\examples\flux-comparison`。
+这是路线图第 10 项的第三个独立示例。目录：`F:\oracle-ecosystem-support-ai\examples\flux-comparison`。
 
 使用 Java 17、Spring Boot 3.2.6 和 LangChain4j 1.0.0-beta3，与当前项目版本对齐。这里没有修改主项目的聊天控制器，没有连接通义千问、MongoDB、MySQL 或 Pinecone，也不会操作预约。
 
@@ -9,9 +9,9 @@
 在 IDEA 的 PowerShell 终端执行：
 
 ```powershell
-cd F:\xiaozhi-learning\examples\flux-comparison
-$env:JAVA_HOME = 'F:\xiaozhi-medical\tools\jdk\jdk-17.0.20.1+1'
-& 'F:\xiaozhi-medical\tools\maven\apache-maven-3.9.11\bin\mvn.cmd' test
+cd F:\oracle-ecosystem-support-ai\examples\flux-comparison
+$env:JAVA_HOME = 'F:\oracle-ecosystem-support-ai\tools\jdk\jdk-17.0.20.1+1'
+& 'F:\oracle-ecosystem-support-ai\tools\maven\apache-maven-3.9.11\bin\mvn.cmd' test
 ```
 
 成功时，测试汇总为 `Tests run: 12, Failures: 0, Errors: 0, Skipped: 0`，最后出现 `BUILD SUCCESS`。
@@ -72,7 +72,7 @@ $env:JAVA_HOME = 'F:\xiaozhi-medical\tools\jdk\jdk-17.0.20.1+1'
 
 继续保留当前 SseEmitter 实现。三个框架对照示例用于理解方案和行为，不表示已经迁移生产逻辑，也不表示云端端到端验证完成。
 
-下一步进入路线图第 11 项：盘点主项目现有测试，补齐关键状态、重复提交、号源并发、权限隔离和资料来源测试，再配置 CI。
+下一步进入路线图第 11 项：盘点主项目现有测试，补齐关键状态、重复提交、名额并发、权限隔离和资料来源测试，再配置 CI。
 
 ## 参考
 

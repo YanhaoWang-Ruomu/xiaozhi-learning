@@ -12,7 +12,7 @@ import time
 import uuid
 
 import httpx
-from xiaozhi_eval.metrics import latency
+from enterprise_eval.metrics import latency
 
 def main():
     output = Path(sys.argv[1]).resolve()
@@ -22,14 +22,14 @@ def main():
         port = s.getsockname()[1]
     token = secrets.token_urlsafe(32)
     headers = {"Authorization": "Bearer " + token, "Idempotency-Key": str(uuid.uuid4())}
-    with tempfile.TemporaryDirectory(prefix="xiaozhi-eval-smoke-") as state:
+    with tempfile.TemporaryDirectory(prefix="enterprise-eval-smoke-") as state:
         env = {**os.environ, "EVAL_API_TOKEN": token, "EVAL_RUNTIME": state}
         with (output / "service.log").open("wb") as log:
-            process = subprocess.Popen([sys.executable, "-m", "uvicorn", "xiaozhi_eval.service:create_app",
+            process = subprocess.Popen([sys.executable, "-m", "uvicorn", "enterprise_eval.service:create_app",
                                         "--factory", "--host", "127.0.0.1", "--port", str(port), "--workers", "1"],
                                        env=env, stdout=log, stderr=log, cwd=Path(__file__).parent)
             try:
-                with httpx.Client(base_url=f"http://127.0.0.1:{port}", timeout=10) as client:
+                with httpx.Client(base_url=f"http://127.0.0.1:{port}", timeout=10, trust_env=False) as client:
                     deadline = time.monotonic() + 15
                     while True:
                         try:
@@ -65,13 +65,17 @@ def main():
                     assert job["status"] == "SUCCEEDED", job
                     report = client.get(f"/jobs/{job_id}/result", headers=headers)
                     report.raise_for_status()
-                    assert report.json()["retrieval"]["positiveQueries"] == 20
+                    result_data = report.json()
+                    assert result_data["intent"]["advisoryOnly"] is True
+                    assert result_data["intent"]["testSamples"] == 30
+                    assert result_data["retrieval"]["positiveQueries"] == 34
+                    assert result_data["retrieval"]["negativeQueries"] == 6
                     result = {"scope": "real localhost HTTP, one queued offline evaluation; no cloud calls",
                               "submitMs": submit_ms, "healthLatency": latency(health_ms, "sequential localhost health HTTP round trips; not model latency or a load test"),
                               "healthSamplesWhileTaskRunning": health_while_running,
                               "taskDurationMs": job["duration_ms"], "idempotencyVerified": True,
                               "successfulTaskCount": 1, "concurrentLoadClaim": False,
-                              "serviceSourceSha256": hashlib.sha256((Path(__file__).parent / "xiaozhi_eval" / "service.py").read_bytes()).hexdigest(),
+                              "serviceSourceSha256": hashlib.sha256((Path(__file__).parent / "enterprise_eval" / "service.py").read_bytes()).hexdigest(),
                               "requirementsSha256": hashlib.sha256((Path(__file__).parent / "requirements.txt").read_bytes()).hexdigest(),
                               "python": sys.version, "recordedAt": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
                     (output / "http-smoke.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

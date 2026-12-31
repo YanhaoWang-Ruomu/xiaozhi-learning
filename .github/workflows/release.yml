@@ -1,4 +1,4 @@
-name: Verified GitHub release
+name: Verified enterprise support release
 on:
   push:
     tags: ['v*']
@@ -35,24 +35,22 @@ jobs:
           npm ci --ignore-scripts
           npm test
           npm audit --audit-level=low
-          cd ../xiaozhi-ui
+          cd ../frontend
           npm ci
           npm run test:ci
           npm audit --audit-level=low
           npm run build
+          npm run build:demo
       - uses: actions/setup-python@v6
         with:
           python-version: '3.14'
-      - name: Validate optional Python evaluation service and record UI demo
+      - name: Validate optional Python evaluation service
         run: |
           cd python-eval
           python -m pip install -r requirements.txt
           python -m pip check
           python -m pytest -q
           python smoke.py test-results/http
-          cd ../xiaozhi-ui
-          npx playwright install --with-deps chromium
-          node scripts/record-demo.mjs test-results/demo
       - name: Validate independent intent dependencies and packaging rules
         run: |
           python -m unittest discover -s scripts -p test_release_extras.py
@@ -62,22 +60,29 @@ jobs:
         run: |
           mvn -B -ntp -f backend/pom.xml -Prelease-ui -DskipTests clean package
           mkdir -p release/config
-          cp backend/target/backend-1.0-SNAPSHOT.jar release/xiaozhi.jar
+          cp backend/target/enterprise-support-backend-1.0-SNAPSHOT.jar release/enterprise-support.jar
+          cp frontend/dist-demo/oracle-support.html release/
           cp deploy/start.ps1 release/
           cp deploy/application.properties.example release/config/application.properties
           python scripts/stage-release-extras.py --source . --release release
-          (cd release/python-eval && python -m pytest -q && python -m xiaozhi_eval.metrics --output ../evals/generated-release && python smoke.py ../../python-eval/test-results/packaged-http)
+          (cd release/python-eval && python -m pytest -q && python -m enterprise_eval.metrics --output ../evals/generated-release && python smoke.py ../../python-eval/test-results/packaged-http)
           (cd release/ml-intent && python -m pytest -q && python experiment.py --output runs/release-validation)
-          mkdir -p release/evals/ml-intent/release-validation
-          for file in REPORT.md metrics.json test-predictions.csv report.html; do cp "release/ml-intent/runs/release-validation/$file" release/evals/ml-intent/release-validation/; done
+          mkdir -p release/evals/enterprise/release-validation/intent
+          for file in REPORT.md metrics.json test-predictions.csv report.html; do cp "release/ml-intent/runs/release-validation/$file" release/evals/enterprise/release-validation/intent/; done
           rm -rf release/ml-intent/runs
           for cache in __pycache__ .pytest_cache; do find release -type d -name "$cache" -prune -exec rm -rf {} +; done
           printf '%s\n' "$(git rev-parse HEAD)" > release/COMMIT.txt
-          python3 scripts/check-release.py --jar release/xiaozhi.jar --dist xiaozhi-ui/dist --release-dir release
+          python3 scripts/check-release.py --jar release/enterprise-support.jar --dist frontend/dist --demo frontend/dist-demo/oracle-support.html --release-dir release
           (cd release && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
-          (cd release && zip -qr ../xiaozhi-${GITHUB_REF_NAME}.zip .)
-          sha256sum xiaozhi-${GITHUB_REF_NAME}.zip > xiaozhi-${GITHUB_REF_NAME}.zip.sha256
+          (cd release && zip -qr ../oracle-ecosystem-support-ai-${GITHUB_REF_NAME}.zip .)
+          sha256sum oracle-ecosystem-support-ai-${GITHUB_REF_NAME}.zip > oracle-ecosystem-support-ai-${GITHUB_REF_NAME}.zip.sha256
       - name: Publish verified assets
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "xiaozhi-${GITHUB_REF_NAME}.zip" "xiaozhi-${GITHUB_REF_NAME}.zip.sha256" "xiaozhi-ui/test-results/demo/xiaozhi-ui-demo.webm" "xiaozhi-ui/test-results/demo/demo.json" --verify-tag --title "小智 AI 工程演示 $GITHUB_REF_NAME" --notes-file docs/AI_RELEASE_NOTES.md
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "oracle-ecosystem-support-ai-$GITHUB_REF_NAME.zip" \
+            "oracle-ecosystem-support-ai-$GITHUB_REF_NAME.zip.sha256" \
+            release/oracle-support.html \
+            --verify-tag --title "Oracle Ecosystem Support AI $GITHUB_REF_NAME" \
+            --notes "Open oracle-support.html for the standalone simulation, or use the ZIP for the Java application, database setup and enterprise practicum materials. This independent teaching project does not send requests to Oracle Support."

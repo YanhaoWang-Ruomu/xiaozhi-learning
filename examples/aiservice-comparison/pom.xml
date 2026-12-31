@@ -8,7 +8,7 @@
         <version>3.2.6</version>
         <relativePath/>
     </parent>
-    <groupId>com.ruomu.xiaozhi.examples</groupId>
+    <groupId>com.ruomu.enterprisesupport.examples</groupId>
     <artifactId>aiservice-comparison</artifactId>
     <version>1.0-SNAPSHOT</version>
     <properties>

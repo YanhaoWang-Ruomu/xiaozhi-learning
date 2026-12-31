@@ -1,9 +1,9 @@
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.node.*;
 import com.mongodb.client.*;
-import com.ruomu.xiaozhi.service.ConversationHistoryService;
-import com.ruomu.xiaozhi.store.MongoChatMemoryStore;
-import com.ruomu.xiaozhi.dto.ChatResponse;
+import com.ruomu.enterprisesupport.service.ConversationHistoryService;
+import com.ruomu.enterprisesupport.store.MongoChatMemoryStore;
+import com.ruomu.enterprisesupport.dto.ChatResponse;
 import dev.langchain4j.data.message.*;
 import org.bson.Document;
 import org.bson.json.*;
@@ -40,10 +40,10 @@ public class BackupRestoreSnapshot {
   String mode=args[0];int sql=Integer.parseInt(args[1]),mongo=Integer.parseInt(args[2]);Path file=Path.of(args[3]);
   if(!Set.of(13307,13308).contains(sql)||!Set.of(27317,27318).contains(mongo))throw new IllegalArgumentException("Only isolated DB ports allowed");
   try(MongoClient client=MongoClients.create("mongodb://127.0.0.1:"+mongo+"/?serverSelectionTimeoutMS=5000")){
-   var db=client.getDatabase("xiaozhi_learning");
+   var db=client.getDatabase("enterprise_support");
    if(mode.equals("seed-memory")){
     JsonNode fixture=JSON.readTree(Files.readString(file));
-    MongoTemplate template=new MongoTemplate(client,"xiaozhi_learning");
+    MongoTemplate template=new MongoTemplate(client,"enterprise_support");
     var history=new ConversationHistoryService(template);
     String id=fixture.path("conversationId").asText(),owner=fixture.path("userId").asText();
     var key=history.begin(id,"备份演练中文问题",owner);
@@ -61,7 +61,7 @@ public class BackupRestoreSnapshot {
      "indexHash",hash(stable(indexes(db.getCollection(name).listIndexes()))),
      "optionsHash",hash(stable(collection.get("options",Document.class)))));
    }
-   try(Connection conn=DriverManager.getConnection("jdbc:mysql://127.0.0.1:"+sql+"/xiaozhi_learning?sslMode=DISABLED&characterEncoding=UTF-8&connectionTimeZone=Asia/Shanghai","root","")){
+   try(Connection conn=DriverManager.getConnection("jdbc:mysql://127.0.0.1:"+sql+"/enterprise_support?sslMode=DISABLED&characterEncoding=UTF-8&connectionTimeZone=Australia/Melbourne","root","")){
     List<String> names=new ArrayList<>();
     try(var st=conn.createStatement();var rs=st.executeQuery("SHOW TABLES")){while(rs.next())names.add(rs.getString(1));}
     for(String name:names){

@@ -9,9 +9,9 @@
 在IDEA的PowerShell终端执行：
 
 ```powershell
-cd F:\xiaozhi-learning\examples\pinecone-comparison
-$env:JAVA_HOME = 'F:\xiaozhi-medical\tools\jdk\jdk-17.0.20.1+1'
-& 'F:\xiaozhi-medical\tools\maven\apache-maven-3.9.11\bin\mvn.cmd' test
+cd F:\oracle-ecosystem-support-ai\examples\pinecone-comparison
+$env:JAVA_HOME = 'F:\oracle-ecosystem-support-ai\tools\jdk\jdk-17.0.20.1+1'
+& 'F:\oracle-ecosystem-support-ai\tools\maven\apache-maven-3.9.11\bin\mvn.cmd' test
 ```
 
 预期结果：
@@ -83,6 +83,6 @@ KnowledgeContract不是生产迁移代码：它没有实现主项目的文档版
 
 ## 核对来源
 
-- 本仓库backend/src/main/java/com/ruomu/xiaozhi/service/PineconeClient.java及KnowledgeSearchService.java，基线提交f4ab2b4。
+- 本仓库backend/src/main/java/com/ruomu/enterprisesupport/service/PineconeClient.java及KnowledgeSearchService.java，基线提交f4ab2b4。
 - beta3发布源码：https://repo.maven.apache.org/maven2/dev/langchain4j/langchain4j-pinecone/1.0.0-beta3/langchain4j-pinecone-1.0.0-beta3-sources.jar
 - 官方集成文档：https://docs.langchain4j.dev/integrations/embedding-stores/pinecone/ （持续更新，当前实验以beta3源码为准）
